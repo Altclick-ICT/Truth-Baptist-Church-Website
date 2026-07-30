@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Giving · Truth Baptist Church Ministries</title>
+<meta name="description" content="Truth Baptist Church Ministries, Abuja. Grow in your faith, connect with others, and discover your calling.">
+<link rel="stylesheet" href="static/css/style.css">
+
+</head>
+<body>
+
+<nav>
+  <div class="wrap nav-inner">
+    <a href="index.html" class="logo">
+      <img class="logo-img" src="static/img/tbc-logo.jpg"
+           alt="Truth Baptist Church Ministries">
+      <span>Truth Baptist<small>Church Ministries</small></span>
+    </a>
+
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+
+      <div class="has-drop">
+        <button class="drop-toggle" aria-expanded="false">About ▾</button>
+        <div class="drop">
+          <a href="about.html">Leadership</a>
+          <a href="about.html#beliefs">Purpose &amp; Beliefs</a>
+          <a href="/#visit">What to Expect</a>
+        </div>
+      </div>
+
+      <div class="has-drop">
+        <button class="drop-toggle" aria-expanded="false">Ministries ▾</button>
+        <div class="drop">
+          <a href="ministries.html">Our Ministries</a>
+          <a href="ministries.html#outreach">Outreach &amp; Missions</a>
+          <a href="ministries.html#seminary">Bible Seminary</a>
+        </div>
+      </div>
+
+      <div class="has-drop">
+        <button class="drop-toggle" aria-expanded="false">Media ▾</button>
+        <div class="drop">
+          <a href="sermons.html">Sermons</a>
+          <a href="https://www.facebook.com/Abuja.Impact.Ministries" target="_blank" rel="noopener">Watch on Facebook</a>
+        </div>
+      </div>
+
+      <a href="events.html">Events</a>
+      <a href="contact.html">Contact</a>
+    </div>
+
+    <a href="giving.html" class="btn btn-orange nav-give">Give</a>
+    <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false">☰</button>
+  </div>
+</nav>
+
+<div class="drawer-scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-hidden="true">
+  <div class="drawer-head">
+    <a href="index.html" class="logo" style="color:#fff">
+      <img class="logo-img on-dark" src="static/img/tbc-logo.jpg"
+           alt=""> Truth Baptist</a>
+    <button class="drawer-close" id="drawerClose" aria-label="Close menu">✕</button>
+  </div>
+  <a href="index.html" class="dlink">Home</a>
+  <a href="ministries.html" class="dlink">Our Ministries</a>
+  <a href="about.html" class="dlink">Leadership &amp; Beliefs</a>
+  <a href="sermons.html" class="dlink">Sermons</a>
+  <a href="events.html" class="dlink">Events</a>
+  <a href="contact.html" class="dlink">Contact</a>
+  <a href="giving.html" class="btn btn-orange">Give Online</a>
+  <div class="drawer-foot">
+    <a href="tel:+2348053231487">0805 323 1487</a>
+    <a href="mailto:truthbaptistabuja@yahoo.com">truthbaptistabuja@yahoo.com</a>
+    <span>Truth Baptist Church, Nyanya, Abuja, FCT</span>
+  </div>
+</aside>
+
+
+  
+
+
+
+<section class="page-head">
+  <div class="wrap">
+    <span class="kicker">Generosity</span>
+    <h1>Give Cheerfully</h1>
+    <p>"Every man according as he purposeth in his heart, so let him give; not grudgingly, or of necessity: for God loveth a cheerful giver." — 2 Corinthians 9:7</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap give-grid">
+    <form method="POST" action="/giving/start" class="glass-panel">
+      <h3 class="panel-title">Give Online</h3>
+      <p style="color:var(--grey);font-size:.9rem;margin-bottom:20px">
+        Secure card &amp; bank transfer payments powered by Paystack.
+      </p>
+      <div class="field"><label for="g-name">Your Name</label><input id="g-name" type="text" name="name"></div>
+      <div class="field"><label for="g-email">Email (for your receipt) *</label><input id="g-email" type="email" name="email" required></div>
+      <div class="field">
+        <label for="g-fund">Give toward</label>
+        <select name="fund" id="g-fund">
+          <option>General Offering</option>
+          <option>Tithe</option>
+          <option>Missions</option>
+          <option>Building Fund</option>
+          <option>Providence Baptist Seminary</option>
+          <option>Prison Ministry</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="g-amount">Amount (₦) *</label>
+        <input id="g-amount" type="number" name="amount" min="100" step="50" placeholder="5000" required>
+      </div>
+      <div class="amount-chips">
+        <button type="button" class="chip" data-amt="1000">₦1,000</button>
+        <button type="button" class="chip" data-amt="5000">₦5,000</button>
+        <button type="button" class="chip" data-amt="10000">₦10,000</button>
+        <button type="button" class="chip" data-amt="25000">₦25,000</button>
+      </div>
+      
+      <button type="button" class="btn btn-outline" style="width:100%;margin-top:8px" disabled>Online giving coming soon</button>
+      <p class="hint" style="text-align:center">Add your Paystack keys to <code>.env</code> to switch this on. Bank transfer works in the meantime.</p>
+      
+      <p class="secure-note">🔒 You'll be redirected to Paystack's secure checkout. We never see or store your card details.</p>
+    </form>
+
+    <div class="glass-panel">
+      <h3 class="panel-title">Bank Transfer</h3>
+      <div class="give-row"><span>Account Name</span><b>Truth Baptist Church</b></div>
+      <div class="give-row"><span>Bank</span><b>[Add your bank]</b></div>
+      <div class="give-row"><span>Account Number</span><b>[Add account number]</b></div>
+      <div class="give-row"><span>In Person</span><b>Offering at any service</b></div>
+      <p style="color:var(--grey);font-size:.88rem;margin-top:20px">
+        Your giving supports the local work in Abuja, our 24 weekly Bible clubs,
+        Providence Baptist Seminary, the prison ministry across 16 states, and
+        missions at home and abroad.
+      </p>
+    </div>
+  </div>
+</section>
+
+
+<script>
+document.querySelectorAll('.chip').forEach(function(c){
+  c.addEventListener('click',function(){
+    document.getElementById('g-amount').value=this.dataset.amt;
+    document.querySelectorAll('.chip').forEach(function(x){x.classList.remove('on');});
+    this.classList.add('on');
+  });
+});
+</script>
+
+
+
+<footer>
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-block">
+        <h4>Truth Baptist Church Ministries</h4>
+        <p class="foot-addr">Truth Baptist Church, Nyanya, Abuja, FCT</p>
+        <p class="foot-addr" style="font-size:.85rem;opacity:.75">Postal: P.O. Box 11491, Abuja, Nigeria 900001</p>
+        <a href="https://maps.google.com/maps?q=Nyanya%2C%20Abuja%2C%20Nigeria"
+           target="_blank" rel="noopener" class="link-arrow">Get Directions</a>
+        <div class="foot-map">
+          <iframe title="Map to Truth Baptist Church" loading="lazy" allowfullscreen
+            src="https://maps.google.com/maps?q=Nyanya%2C%20Abuja%2C%20Nigeria&output=embed&z=12"></iframe>
+        </div>
+      </div>
+
+      <div class="foot-block">
+        <h4>Service Schedule</h4>
+        
+        <div class="sched-day">
+          <b>Sundays</b>
+          
+          <div class="sched-row"><span>Sunday School</span><em>9:00 AM</em></div>
+          
+          <div class="sched-row"><span>Morning Worship Service</span><em>10:00 AM</em></div>
+          
+          <div class="sched-row"><span>Lord&#39;s Supper (1st Sunday)</span><em>5:00 PM</em></div>
+          
+          <div class="sched-row"><span>House Fellowship (2nd Sunday)</span><em>5:00 PM</em></div>
+          
+        </div>
+        
+        <div class="sched-day">
+          <b>Thursdays</b>
+          
+          <div class="sched-row"><span>Awana</span><em>5:00 PM</em></div>
+          
+          <div class="sched-row"><span>Bible Study &amp; Prayer Meeting</span><em>6:30 PM</em></div>
+          
+        </div>
+        
+        <div class="sched-day">
+          <b>Fridays</b>
+          
+          <div class="sched-row"><span>Youth Meeting</span><em>5:00 PM</em></div>
+          
+        </div>
+        
+        <div class="sched-day">
+          <b>Saturdays</b>
+          
+          <div class="sched-row"><span>Choir Practice</span><em>9:00 AM</em></div>
+          
+          <div class="sched-row"><span>Soulwinning &amp; Visitation</span><em>—</em></div>
+          
+        </div>
+        
+      </div>
+
+      <div class="foot-block">
+        <h4>Quick Links</h4>
+        <div class="quick-links">
+          <a href="ministries.html">Our Ministries</a>
+          <a href="about.html">Leadership</a>
+          <a href="sermons.html">Sermons</a>
+          <a href="events.html">Events</a>
+          <a href="contact.html">Contact</a>
+          <a href="giving.html">Give</a>
+        </div>
+        <h4 style="margin-top:26px">Get In Touch</h4>
+        <a class="foot-contact" href="tel:+2348053231487">📞 0805 323 1487</a>
+        <a class="foot-contact" href="mailto:truthbaptistabuja@yahoo.com">✉️ truthbaptistabuja@yahoo.com</a>
+        <a class="foot-contact" href="https://www.facebook.com/Abuja.Impact.Ministries" target="_blank" rel="noopener">📘 Facebook</a>
+      </div>
+    </div>
+
+    <div class="foot-bottom">
+      <span>© 2026 Truth Baptist Church Ministries, Abuja. All rights reserved.</span>
+      <span><i>"And ye shall know the truth, and the truth shall make you free." — John 8:32</i></span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var d=document.getElementById('drawer'), sc=document.getElementById('scrim'),
+      b=document.getElementById('menuBtn'), c=document.getElementById('drawerClose');
+  if(!d||!b) return;
+  function open(){d.classList.add('open');sc.classList.add('open');d.setAttribute('aria-hidden','false');
+    b.setAttribute('aria-expanded','true');document.body.style.overflow='hidden';}
+  function close(){d.classList.remove('open');sc.classList.remove('open');d.setAttribute('aria-hidden','true');
+    b.setAttribute('aria-expanded','false');document.body.style.overflow='';}
+  b.addEventListener('click',open); c.addEventListener('click',close); sc.addEventListener('click',close);
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
+  Array.prototype.forEach.call(d.querySelectorAll('a'),function(a){a.addEventListener('click',close);});
+})();
+
+/* keyboard-accessible dropdowns */
+(function(){
+  var toggles=document.querySelectorAll('.drop-toggle');
+  Array.prototype.forEach.call(toggles,function(t){
+    t.addEventListener('click',function(e){
+      e.stopPropagation();
+      var parent=t.parentElement, wasOpen=parent.classList.contains('open');
+      Array.prototype.forEach.call(document.querySelectorAll('.has-drop'),function(p){
+        p.classList.remove('open');
+        p.querySelector('.drop-toggle').setAttribute('aria-expanded','false');
+      });
+      if(!wasOpen){parent.classList.add('open');t.setAttribute('aria-expanded','true');}
+    });
+  });
+  document.addEventListener('click',function(){
+    Array.prototype.forEach.call(document.querySelectorAll('.has-drop'),function(p){
+      p.classList.remove('open');
+      p.querySelector('.drop-toggle').setAttribute('aria-expanded','false');
+    });
+  });
+})();
+
+setTimeout(function(){
+  Array.prototype.forEach.call(document.querySelectorAll('.flash'),function(el){
+    el.style.opacity='0';setTimeout(function(){el.remove();},400);});
+},6000);
+</script>
+
+<script>
+document.querySelectorAll('.chip').forEach(function(c){
+  c.addEventListener('click',function(){
+    document.getElementById('g-amount').value=this.dataset.amt;
+    document.querySelectorAll('.chip').forEach(function(x){x.classList.remove('on');});
+    this.classList.add('on');
+  });
+});
+</script>
+
+</body>
+</html>
