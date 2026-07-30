@@ -367,10 +367,11 @@ STAFF = [
          photo='staff/caleb-emily-christiansen.jpg',
          newsletter_url='https://fbmi.org/category/prayer-letters/caleb'),
 
-    dict(name='[Add Senior Pastor]',
-         role='Senior Pastor',
+    dict(name='Justin & Grace Nenge',
+         role='Associate Pastor',
          org='',
-         bio="Edit this entry in the admin panel to add your pastor's name, photo and bio.",
+         bio="Edit this entry in the admin panel to update Pastor Justin and Grace Nenge's bio.",
+         photo='staff/justin-grace-nenge.jpg',
          newsletter_url=''),
 ]
 

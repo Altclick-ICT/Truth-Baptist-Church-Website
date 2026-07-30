@@ -7,3 +7,6 @@ instance/
 *.db
 static/uploads/*
 !static/uploads/.gitkeep
+!static/uploads/staff/
+static/uploads/staff/*
+!static/uploads/staff/justin-grace-nenge.jpg
