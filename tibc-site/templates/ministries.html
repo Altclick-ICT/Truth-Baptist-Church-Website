@@ -1,0 +1,96 @@
+{% extends "base.html" %}
+{% block title %}Our Ministries{% endblock %}
+{% block description %}Ministries at Truth Baptist Church, Abuja — Bible clubs, youth, music, prison ministry, seminary training and outreach.{% endblock %}
+
+{% block content %}
+<section class="page-head">
+  <div class="wrap">
+    <span class="kicker">Get Involved</span>
+    <h1>Our Ministries</h1>
+    <p class="lead">
+      At Truth Baptist Church there is a place for everyone to grow in the faith,
+      serve others, and belong to a church family. Whatever your age or stage of
+      life, you will find a ministry here where you can connect, learn the Word,
+      and make an eternal difference in Abuja and beyond.
+    </p>
+  </div>
+</section>
+
+{% if ministries %}
+<div class="jump-bar">
+  <div class="wrap">
+    <div class="jump-links">
+      {% for m in ministries %}
+      <a href="#{{ m.slug }}">{{ m.short_label or m.name }}</a>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+
+{% for m in ministries %}
+<section class="min-section {{ 'tinted' if loop.index0 % 2 else '' }}" id="{{ m.slug }}">
+  <div class="wrap">
+    <div class="min-section-head">
+      <div class="min-badge {{ m.accent }}">{{ m.icon }}</div>
+      <div>
+        <h2>{{ m.name }}</h2>
+        {% if m.scripture %}<p class="scripture">{{ m.scripture }}</p>{% endif %}
+      </div>
+    </div>
+
+    {% if m.image %}
+    <div class="min-hero {{ 'is-logo' if m.image_is_logo else 'has-photo' }}"
+         style="background-image:url('{{ url_for('static', filename='uploads/' ~ m.image) }}')"></div>
+    {% endif %}
+
+    {% if m.intro %}<p class="min-intro">{{ m.intro }}</p>{% endif %}
+
+    {% if m.live_items %}
+    <div class="sub-grid">
+      {% for it in m.live_items %}
+      <article class="sub-card">
+        <h3>{{ it.name }}</h3>
+        {% if it.meeting_time or it.age_range %}
+        <div class="sub-meta">
+          {% if it.meeting_time %}<span class="pill-time">🕘 {{ it.meeting_time }}</span>{% endif %}
+          {% if it.age_range %}<span class="pill-age">👥 {{ it.age_range }}</span>{% endif %}
+        </div>
+        {% endif %}
+        {% if it.description %}<p>{{ it.description }}</p>{% endif %}
+        {% if it.link_url %}
+        <a href="{{ it.link_url }}" class="link-arrow" target="_blank" rel="noopener">
+          {{ it.link_label or 'Learn more' }}</a>
+        {% endif %}
+      </article>
+      {% endfor %}
+    </div>
+    {% endif %}
+
+    {% if m.contact_note or m.link_url %}
+    <div class="min-cta glass-panel">
+      {% if m.contact_note %}<p>{{ m.contact_note }}</p>{% endif %}
+      <div class="min-cta-btns">
+        {% if m.link_url %}
+        <a href="{{ m.link_url }}" class="btn btn-orange" target="_blank" rel="noopener">
+          {{ m.link_label or 'Learn more' }}</a>
+        {% endif %}
+        <a href="{{ url_for('contact') }}" class="btn btn-outline">Ask about this ministry</a>
+      </div>
+    </div>
+    {% endif %}
+  </div>
+</section>
+{% endfor %}
+
+{% else %}
+<section><div class="wrap"><p class="empty">Ministries have not been added yet.</p></div></section>
+{% endif %}
+
+<section class="visit">
+  <div class="wrap">
+    <h2>Find your place to serve.</h2>
+    <p>Every member a minister. Tell us where you'd like to get involved and we'll help you take the next step.</p>
+    <a href="{{ url_for('contact') }}" class="btn btn-black">Get in touch</a>
+  </div>
+</section>
+{% endblock %}

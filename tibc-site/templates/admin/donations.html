@@ -1,0 +1,35 @@
+{% extends "admin/layout.html" %}
+{% set active = 'donations' %}
+{% block title %}Giving{% endblock %}
+{% block heading %}Giving{% endblock %}
+{% block content %}
+<div class="stat-grid">
+  <div class="stat"><b>{{ naira(total) }}</b><span>Total received</span></div>
+  <div class="stat"><b>{{ items|selectattr('status','equalto','success')|list|length }}</b><span>Successful gifts</span></div>
+  <div class="stat"><b>{{ items|length }}</b><span>All attempts</span></div>
+</div>
+
+<div class="glass-panel table-wrap">
+  {% if items %}
+  <table class="admin-table">
+    <thead><tr><th>Date</th><th>Donor</th><th>Fund</th><th>Amount</th><th>Status</th><th>Reference</th></tr></thead>
+    <tbody>
+      {% for d in items %}
+      <tr>
+        <td>{{ d.created_at.strftime('%d %b %Y') }}</td>
+        <td>{{ d.name or '—' }}<div class="muted">{{ d.email }}</div></td>
+        <td>{{ d.fund }}</td>
+        <td><b>{{ naira(d.amount_kobo) }}</b></td>
+        <td>
+          {% if d.status == 'success' %}<span class="pill ok">success</span>
+          {% elif d.status == 'pending' %}<span class="pill">pending</span>
+          {% else %}<span class="pill warn">{{ d.status }}</span>{% endif %}
+        </td>
+        <td class="muted mono">{{ d.reference }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}<p class="muted">No giving records yet. Once Paystack keys are added to your .env file, online gifts will appear here.</p>{% endif %}
+</div>
+{% endblock %}

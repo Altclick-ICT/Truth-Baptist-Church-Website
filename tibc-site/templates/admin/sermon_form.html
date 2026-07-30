@@ -1,0 +1,60 @@
+{% extends "admin/layout.html" %}
+{% set active = 'sermons' %}
+{% block title %}{{ 'Edit' if sermon and sermon.id else 'New' }} Sermon{% endblock %}
+{% block heading %}{{ 'Edit sermon' if sermon and sermon.id else 'Add a sermon' }}{% endblock %}
+{% block content %}
+<form method="POST" enctype="multipart/form-data" class="glass-panel form-wide">
+  <div class="field"><label for="title">Sermon title *</label>
+    <input id="title" name="title" required value="{{ sermon.title if sermon else '' }}"></div>
+
+  <div class="field-row">
+    <div class="field"><label for="preacher">Preacher</label>
+      <input id="preacher" name="preacher" value="{{ sermon.preacher if sermon else '' }}" placeholder="e.g. Pastor Mark Holmes"></div>
+    <div class="field"><label for="preached_on">Date preached</label>
+      <input id="preached_on" type="date" name="preached_on"
+             value="{{ sermon.preached_on.isoformat() if sermon and sermon.preached_on else '' }}"></div>
+  </div>
+
+  <div class="field-row">
+    <div class="field"><label for="scripture">Scripture</label>
+      <input id="scripture" name="scripture" value="{{ sermon.scripture if sermon else '' }}" placeholder="e.g. John 8:31-36"></div>
+    <div class="field"><label for="series">Series</label>
+      <input id="series" name="series" value="{{ sermon.series if sermon else '' }}" placeholder="e.g. Sunday Worship"></div>
+  </div>
+
+  <div class="field"><label for="summary">Summary / notes</label>
+    <textarea id="summary" name="summary" rows="5">{{ sermon.summary if sermon else '' }}</textarea></div>
+
+  <hr class="rule">
+  <h3 class="panel-title">Media — use a link OR upload files</h3>
+
+  <div class="field"><label for="video_url">YouTube / Facebook video link</label>
+    <input id="video_url" name="video_url" value="{{ sermon.video_url if sermon else '' }}"
+           placeholder="https://www.youtube.com/watch?v=...">
+    <small class="hint">Easiest option — costs no storage. Paste the normal watch link; it converts automatically.</small></div>
+
+  <div class="field-row">
+    <div class="field"><label for="audio_file">Upload audio (mp3, m4a, wav)</label>
+      <input id="audio_file" type="file" name="audio_file" accept="audio/*">
+      {% if sermon and sermon.audio_file %}<small class="hint">Current: {{ sermon.audio_file }} — uploading replaces it</small>{% endif %}</div>
+    <div class="field"><label for="video_file">Upload video (mp4, mov)</label>
+      <input id="video_file" type="file" name="video_file" accept="video/*">
+      {% if sermon and sermon.video_file %}<small class="hint">Current: {{ sermon.video_file }}</small>{% endif %}</div>
+  </div>
+
+  <div class="field"><label for="thumbnail">Thumbnail image</label>
+    <input id="thumbnail" type="file" name="thumbnail" accept="image/*">
+    {% if sermon and sermon.thumbnail %}<small class="hint">Current: {{ sermon.thumbnail }}</small>{% endif %}</div>
+
+  <hr class="rule">
+  <label class="check"><input type="checkbox" name="published" value="1"
+    {{ 'checked' if not sermon or sermon.published }}> Publish on the website</label>
+  <label class="check"><input type="checkbox" name="featured" value="1"
+    {{ 'checked' if sermon and sermon.featured }}> Feature on the homepage (replaces the current featured sermon)</label>
+
+  <div class="form-actions">
+    <button type="submit" class="btn btn-orange">Save sermon</button>
+    <a href="{{ url_for('admin_sermons') }}" class="btn btn-outline">Cancel</a>
+  </div>
+</form>
+{% endblock %}

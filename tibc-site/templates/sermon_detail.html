@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% block title %}{{ sermon.title }}{% endblock %}
+{% block description %}{{ sermon.summary[:150] if sermon.summary else sermon.title }}{% endblock %}
+{% block content %}
+<section class="page-head">
+  <div class="wrap">
+    <a href="{{ url_for('sermons') }}" class="link-arrow" style="color:#fff">← All sermons</a>
+    <h1 style="margin-top:14px">{{ sermon.title }}</h1>
+    <p>
+      {% set bits = [sermon.preacher, sermon.scripture,
+                     sermon.preached_on|nicedate]|select|list %}
+      {{ bits|join(' · ') }}
+    </p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    {% if sermon.embed_url %}
+    <div class="video-embed">
+      <iframe src="{{ sermon.embed_url }}" title="{{ sermon.title }}"
+              frameborder="0" allowfullscreen
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; picture-in-picture"></iframe>
+    </div>
+    {% elif sermon.video_file %}
+    <video controls playsinline class="video-file"
+           {% if sermon.thumbnail %}poster="{{ url_for('static', filename='uploads/' ~ sermon.thumbnail) }}"{% endif %}>
+      <source src="{{ url_for('static', filename='uploads/' ~ sermon.video_file) }}" type="video/mp4">
+    </video>
+    {% endif %}
+
+    {% if sermon.audio_file %}
+    <div class="audio-box">
+      <h3>Listen</h3>
+      <audio controls preload="none" style="width:100%">
+        <source src="{{ url_for('static', filename='uploads/' ~ sermon.audio_file) }}">
+      </audio>
+      <a class="btn btn-outline" style="margin-top:14px"
+         href="{{ url_for('static', filename='uploads/' ~ sermon.audio_file) }}" download>⤓ Download audio</a>
+    </div>
+    {% endif %}
+
+    {% if sermon.summary %}
+    <div class="prose">{{ sermon.summary|replace('\n', '<br>')|safe }}</div>
+    {% endif %}
+
+    {% if not sermon.embed_url and not sermon.video_file and not sermon.audio_file %}
+    <p class="empty">Media for this sermon has not been uploaded yet.</p>
+    {% endif %}
+  </div>
+</section>
+
+{% if more %}
+<section class="connect">
+  <div class="wrap">
+    <div class="sec-head"><h2>More sermons</h2></div>
+    <div class="min-grid">
+      {% for s in more %}
+      <article class="min-card">
+        <div class="min-img m{{ loop.index0 % 6 + 1 }}">▶</div>
+        <div class="min-body">
+          <h3><a href="{{ url_for('sermon_detail', sermon_id=s.id) }}">{{ s.title }}</a></h3>
+          <p>{{ s.preached_on|nicedate }}</p>
+          <a href="{{ url_for('sermon_detail', sermon_id=s.id) }}" class="link-arrow">Watch / Listen</a>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+{% endblock %}

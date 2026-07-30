@@ -1,0 +1,32 @@
+{% extends "admin/layout.html" %}
+{% set active = 'staff' %}
+{% block title %}Leadership{% endblock %}
+{% block heading %}Leadership{% endblock %}
+{% block content %}
+<div class="quick-actions"><a href="{{ url_for('admin_staff_form') }}" class="btn btn-orange">+ Add person</a></div>
+<div class="glass-panel table-wrap">
+  {% if items %}
+  <table class="admin-table">
+    <thead><tr><th>#</th><th>Name</th><th>Role</th><th>Photo</th><th>Status</th><th></th></tr></thead>
+    <tbody>
+      {% for p in items %}
+      <tr>
+        <td class="muted">{{ p.sort_order }}</td>
+        <td><b>{{ p.name }}</b>{% if p.email %}<div class="muted">{{ p.email }}</div>{% endif %}</td>
+        <td>{{ p.role or '—' }}</td>
+        <td>{% if p.photo %}<span class="pill ok">yes</span>{% else %}<span class="pill">initials</span>{% endif %}</td>
+        <td>{% if p.published %}<span class="pill ok">live</span>{% else %}<span class="pill">hidden</span>{% endif %}</td>
+        <td class="actions">
+          <a href="{{ url_for('admin_staff_form', staff_id=p.id) }}" class="mini">Edit</a>
+          <form method="POST" action="{{ url_for('admin_staff_delete', staff_id=p.id) }}"
+                onsubmit="return confirm('Remove this person?')">
+            <button class="mini danger" type="submit">Delete</button>
+          </form>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}<p class="muted">No leadership entries yet.</p>{% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,50 @@
+{% extends "admin/layout.html" %}
+{% set active = 'dash' %}
+{% block title %}Dashboard{% endblock %}
+{% block heading %}Dashboard{% endblock %}
+{% block content %}
+<div class="stat-grid">
+  <div class="stat"><b>{{ stats.sermons }}</b><span>Sermons</span></div>
+  <div class="stat"><b>{{ stats.events }}</b><span>Upcoming events</span></div>
+  <div class="stat {{ 'alert' if stats.unread }}"><b>{{ stats.unread }}</b><span>Unread messages</span></div>
+  <div class="stat"><b>{{ naira(stats.given_30d) }}</b><span>Given (last 30 days)</span></div>
+</div>
+
+<div class="quick-actions">
+  <a href="{{ url_for('admin_sermon_form') }}" class="btn btn-orange">+ Add sermon</a>
+  <a href="{{ url_for('admin_event_form') }}" class="btn btn-black">+ Add event</a>
+</div>
+
+<div class="admin-cols">
+  <section class="glass-panel">
+    <h3 class="panel-title">Recent messages</h3>
+    {% if recent_messages %}
+      {% for m in recent_messages %}
+      <div class="row-item">
+        <div>
+          <b>{{ m.name }}</b> <span class="pill">{{ m.kind }}</span>
+          {% if not m.is_read %}<span class="pill hot">new</span>{% endif %}
+          <div class="muted">{{ m.subject }} · {{ m.created_at.strftime('%d %b, %H:%M') }}</div>
+        </div>
+      </div>
+      {% endfor %}
+      <a href="{{ url_for('admin_messages') }}" class="link-arrow">View all messages</a>
+    {% else %}<p class="muted">No messages yet.</p>{% endif %}
+  </section>
+
+  <section class="glass-panel">
+    <h3 class="panel-title">Recent giving</h3>
+    {% if recent_donations %}
+      {% for d in recent_donations %}
+      <div class="row-item">
+        <div>
+          <b>{{ naira(d.amount_kobo) }}</b>
+          <div class="muted">{{ d.name or d.email }} · {{ d.fund }} · {{ d.created_at.strftime('%d %b') }}</div>
+        </div>
+      </div>
+      {% endfor %}
+      <a href="{{ url_for('admin_donations') }}" class="link-arrow">View all giving</a>
+    {% else %}<p class="muted">No donations recorded yet.</p>{% endif %}
+  </section>
+</div>
+{% endblock %}

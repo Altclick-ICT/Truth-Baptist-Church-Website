@@ -1,0 +1,107 @@
+{% extends "base.html" %}
+{% block title %}Events &amp; Programmes{% endblock %}
+{% block description %}Weekly services, monthly gatherings and annual conferences and camps at Truth Baptist Church, Nyanya-Abuja.{% endblock %}
+
+{% macro schedule_row(e) %}
+<div class="event{{ ' past' if e.kind == 'once' and e.starts_on and e.starts_on < today }}">
+  <div class="event-date">
+    {% if e.starts_on %}
+      <b>{{ e.starts_on.strftime('%-d %B') }}</b>
+      <span>{{ e.start_time or e.starts_on.strftime('%A') }}</span>
+    {% elif e.kind == 'weekly' %}
+      <b>{{ e.weekday_name }}</b>
+      <span>{{ e.start_time or 'Throughout the day' }}</span>
+    {% elif e.kind == 'monthly' %}
+      <b>{{ e.date_note.split(',')[0] if e.date_note else 'Monthly' }}</b>
+      <span>{{ e.date_note.split(',')[1].strip() if e.date_note and ',' in e.date_note else '' }}</span>
+    {% else %}
+      <b>{{ e.month_name or 'Date to be set' }}</b>
+      <span>{{ e.date_note or 'dates to be announced' }}</span>
+    {% endif %}
+  </div>
+  <div class="event-info">
+    <h3>{{ e.title }}</h3>
+    {% if e.description %}<p>{{ e.description }}</p>{% endif %}
+    {% if e.location and e.kind != 'weekly' %}<p class="muted">{{ e.location }}</p>{% endif %}
+  </div>
+</div>
+{% endmacro %}
+
+{% block content %}
+<section class="page-head">
+  <div class="wrap">
+    <span class="kicker">Church Calendar</span>
+    <h1>Events &amp; Programmes</h1>
+    <p class="lead">Our weekly services, monthly gatherings, and the annual conferences
+      and camps that bring churches together from across Nigeria.</p>
+  </div>
+</section>
+
+<div class="jump-bar">
+  <div class="wrap">
+    <div class="jump-links">
+      {% if dated %}<a href="#dated">Coming Up</a>{% endif %}
+      <a href="#weekly">Each Week</a>
+      {% if monthly %}<a href="#monthly">Each Month</a>{% endif %}
+      {% if annual %}<a href="#annual">Conferences &amp; Camps</a>{% endif %}
+    </div>
+  </div>
+</div>
+
+{% if dated %}
+<section id="dated">
+  <div class="wrap">
+    <div class="sec-head"><h2>Coming Up</h2></div>
+    <div class="event-list">{% for e in dated %}{{ schedule_row(e) }}{% endfor %}</div>
+  </div>
+</section>
+{% endif %}
+
+<section id="weekly" class="{{ 'tinted-sec' if dated }}">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Each Week</h2>
+      <p>Our regular services, Sunday through Saturday. Visitors are welcome at every one.</p>
+    </div>
+    {% if weekly %}
+      <div class="event-list">{% for e in weekly %}{{ schedule_row(e) }}{% endfor %}</div>
+    {% else %}<p class="empty">No weekly services listed yet.</p>{% endif %}
+  </div>
+</section>
+
+{% if monthly %}
+<section id="monthly">
+  <div class="wrap">
+    <div class="sec-head"><h2>Each Month</h2></div>
+    <div class="event-list">{% for e in monthly %}{{ schedule_row(e) }}{% endfor %}</div>
+  </div>
+</section>
+{% endif %}
+
+{% if annual %}
+<section id="annual" class="tinted-sec">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Conferences &amp; Camps</h2>
+      <p>Held annually and listed by the time of year they fall. Exact dates are
+        confirmed nearer the time.</p>
+    </div>
+    <div class="event-list">{% for e in annual %}{{ schedule_row(e) }}{% endfor %}</div>
+    <p class="muted section-cta" style="max-width:64ch">
+      Pastors: to bring your church to a conference, or send young people to
+      S.M.I.T.E., <a href="{{ url_for('contact') }}" class="link-arrow">get in touch</a>
+      and we will confirm this year's dates and fees.
+    </p>
+  </div>
+</section>
+{% endif %}
+
+{% if past %}
+<section id="past">
+  <div class="wrap">
+    <div class="sec-head"><h2>Recently Held</h2></div>
+    <div class="event-list">{% for e in past %}{{ schedule_row(e) }}{% endfor %}</div>
+  </div>
+</section>
+{% endif %}
+{% endblock %}

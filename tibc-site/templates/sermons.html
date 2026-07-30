@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block title %}Sermons{% endblock %}
+{% block content %}
+<section class="page-head">
+  <div class="wrap">
+    <span class="kicker">Listen &amp; Grow</span>
+    <h1>Sermons</h1>
+    <p>Catch up on the preaching of God's Word — watch, listen, or download any time.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    {% if sermons %}
+    <div class="min-grid">
+      {% for s in sermons %}
+      <article class="min-card">
+        <a href="{{ url_for('sermon_detail', sermon_id=s.id) }}">
+          {% if s.thumbnail %}
+          <div class="min-img has-thumb" style="background-image:url('{{ url_for('static', filename='uploads/' ~ s.thumbnail) }}')">
+            <span class="play-badge" aria-hidden="true"></span>
+          </div>
+          {% else %}
+          <div class="min-img m{{ loop.index0 % 6 + 1 }}">
+            <span class="play-badge" aria-hidden="true"></span>
+          </div>
+          {% endif %}
+        </a>
+        <div class="min-body">
+          {% if s.series %}<span class="label">{{ s.series }}</span>{% endif %}
+          <h3><a href="{{ url_for('sermon_detail', sermon_id=s.id) }}">{{ s.title }}</a></h3>
+          <p>
+            {% if s.preacher %}{{ s.preacher }}<br>{% endif %}
+            {% set bits = [s.scripture, s.preached_on|nicedate]|select|list %}
+            {{ bits|join(' · ') }}
+          </p>
+          <a href="{{ url_for('sermon_detail', sermon_id=s.id) }}" class="link-arrow">Watch / Listen</a>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+
+    {% if pagination.pages > 1 %}
+    <div class="pager">
+      {% if pagination.has_prev %}
+      <a href="{{ url_for('sermons', page=pagination.prev_num) }}" class="btn btn-outline">← Newer</a>
+      {% endif %}
+      <span>Page {{ pagination.page }} of {{ pagination.pages }}</span>
+      {% if pagination.has_next %}
+      <a href="{{ url_for('sermons', page=pagination.next_num) }}" class="btn btn-outline">Older →</a>
+      {% endif %}
+    </div>
+    {% endif %}
+
+    {% else %}
+    <p class="empty">No sermons have been posted yet. Please check back soon.</p>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

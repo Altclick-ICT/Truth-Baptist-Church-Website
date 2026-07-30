@@ -1,0 +1,33 @@
+{% extends "admin/layout.html" %}
+{% set active = 'ministries' %}
+{% block title %}Ministries{% endblock %}
+{% block heading %}Ministries{% endblock %}
+{% block content %}
+<div class="quick-actions"><a href="{{ url_for('admin_ministry_form') }}" class="btn btn-orange">+ Add ministry</a></div>
+<div class="glass-panel table-wrap">
+  {% if items %}
+  <table class="admin-table">
+    <thead><tr><th>#</th><th>Ministry</th><th>Sub-ministries</th><th>Homepage</th><th>Status</th><th></th></tr></thead>
+    <tbody>
+      {% for m in items %}
+      <tr>
+        <td class="muted">{{ m.sort_order }}</td>
+        <td><b>{{ m.icon }} {{ m.name }}</b>
+            <div class="muted">/ministries#{{ m.slug }}</div></td>
+        <td>{{ m.items|length }}</td>
+        <td>{% if m.show_on_home %}<span class="pill ok">shown</span>{% else %}<span class="pill">hidden</span>{% endif %}</td>
+        <td>{% if m.published %}<span class="pill ok">live</span>{% else %}<span class="pill">draft</span>{% endif %}</td>
+        <td class="actions">
+          <a href="{{ url_for('admin_ministry_form', ministry_id=m.id) }}" class="mini">Edit</a>
+          <form method="POST" action="{{ url_for('admin_ministry_delete', ministry_id=m.id) }}"
+                onsubmit="return confirm('Delete this ministry and all its sub-ministries?')">
+            <button class="mini danger" type="submit">Delete</button>
+          </form>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}<p class="muted">No ministries yet.</p>{% endif %}
+</div>
+{% endblock %}

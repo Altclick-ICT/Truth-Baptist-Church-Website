@@ -1,0 +1,32 @@
+{% extends "admin/layout.html" %}
+{% set active = 'events' %}
+{% block title %}Events{% endblock %}
+{% block heading %}Events{% endblock %}
+{% block content %}
+<div class="quick-actions"><a href="{{ url_for('admin_event_form') }}" class="btn btn-orange">+ Add event</a></div>
+<div class="glass-panel table-wrap">
+  {% if items %}
+  <table class="admin-table">
+    <thead><tr><th>Event</th><th>Kind</th><th>When</th><th>Location</th><th>Status</th><th></th></tr></thead>
+    <tbody>
+      {% for e in items %}
+      <tr>
+        <td><b>{{ e.title }}</b></td>
+        <td><span class="pill">{{ e.kind }}</span></td>
+        <td>{{ e.when or '—' }}</td>
+        <td>{{ e.location or '—' }}</td>
+        <td>{% if e.published %}<span class="pill ok">live</span>{% else %}<span class="pill">draft</span>{% endif %}</td>
+        <td class="actions">
+          <a href="{{ url_for('admin_event_form', event_id=e.id) }}" class="mini">Edit</a>
+          <form method="POST" action="{{ url_for('admin_event_delete', event_id=e.id) }}"
+                onsubmit="return confirm('Delete this event?')">
+            <button class="mini danger" type="submit">Delete</button>
+          </form>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}<p class="muted">No events yet.</p>{% endif %}
+</div>
+{% endblock %}

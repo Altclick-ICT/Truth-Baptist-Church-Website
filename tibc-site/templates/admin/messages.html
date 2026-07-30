@@ -1,0 +1,39 @@
+{% extends "admin/layout.html" %}
+{% set active = 'messages' %}
+{% block title %}Messages{% endblock %}
+{% block heading %}Messages{% endblock %}
+{% block content %}
+<div class="glass-panel">
+  {% if items %}
+    {% for m in items %}
+    <div class="msg-card {{ 'unread' if not m.is_read }}">
+      <div class="msg-top">
+        <div>
+          <b>{{ m.name }}</b>
+          <span class="pill">{{ m.kind }}</span>
+          {% if not m.is_read %}<span class="pill hot">unread</span>{% endif %}
+          {% if not m.emailed %}<span class="pill warn">not emailed</span>{% endif %}
+          <div class="muted">
+            <a href="mailto:{{ m.email }}">{{ m.email }}</a>
+            {% if m.phone %} · <a href="tel:{{ m.phone }}">{{ m.phone }}</a>{% endif %}
+            · {{ m.created_at.strftime('%d %b %Y, %H:%M') }}
+          </div>
+        </div>
+        <div class="actions">
+          <form method="POST" action="{{ url_for('admin_message_read', message_id=m.id) }}">
+            <button class="mini" type="submit">{{ 'Mark unread' if m.is_read else 'Mark read' }}</button>
+          </form>
+          <form method="POST" action="{{ url_for('admin_message_delete', message_id=m.id) }}"
+                onsubmit="return confirm('Delete this message?')">
+            <button class="mini danger" type="submit">Delete</button>
+          </form>
+        </div>
+      </div>
+      {% if m.subject %}<div class="msg-subject">{{ m.subject }}</div>{% endif %}
+      <p class="msg-body">{{ m.body }}</p>
+      <a href="mailto:{{ m.email }}?subject=Re: {{ m.subject }}" class="link-arrow">Reply by email</a>
+    </div>
+    {% endfor %}
+  {% else %}<p class="muted">No messages yet.</p>{% endif %}
+</div>
+{% endblock %}

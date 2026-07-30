@@ -1,0 +1,246 @@
+{% extends "base.html" %}
+{% block title %}Welcome Home{% endblock %}
+
+{% block content %}
+<header class="hero" id="home">
+  <video class="hero-video" autoplay muted loop playsinline preload="auto">
+    <source src="{{ url_for('static', filename='video/hero.mp4') }}" type="video/mp4">
+  </video>
+  <div class="wrap hero-inner">
+    <h1>Welcome Home</h1>
+    <p>Know the Truth. Grow in Faith. Belong to a Family.</p>
+    <div class="hero-btns">
+      <a href="{{ url_for('contact') }}" class="btn btn-white">Plan Your Visit</a>
+      <a href="{{ url_for('sermons') }}" class="btn btn-outline" style="border-color:#fff;color:#fff">Watch a Service</a>
+    </div>
+  </div>
+</header>
+
+<!-- DISCOVER -->
+<section id="visit">
+  <div class="wrap">
+    <div class="sec-head wide">
+      <h2>Discover the Truth</h2>
+      <p>At Truth Baptist Church in Abuja we are committed to helping people come to
+        know Jesus Christ personally and grow in a real, lasting walk with Him.
+        Whether you are new to church or have walked with the Lord for years, you
+        will find a warm church family ready to welcome you. Every service brings
+        heartfelt singing and clear Bible preaching that is practical and rooted
+        in the Word.</p>
+    </div>
+    <div class="three-cards">
+      <a href="{{ url_for('contact') }}" class="mini-card">
+        <h3>I'm New</h3>
+        <p>We would love to meet you and help you settle in.</p>
+        <span class="link-arrow">Connect Here</span>
+      </a>
+      <a href="{{ url_for('events') }}" class="mini-card">
+        <h3>Events</h3>
+        <p>See what is coming up in the life of the church.</p>
+        <span class="link-arrow">See Events</span>
+      </a>
+      <a href="{{ url_for('ministries') }}" class="mini-card">
+        <h3>Next Steps</h3>
+        <p>Find a ministry where you can serve and grow.</p>
+        <span class="link-arrow">Get Involved</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURED SERMON -->
+<section class="sermon-feature" id="sermons">
+  <div class="wrap">
+    <div class="sermon-card">
+      <div class="sermon-content">
+        <div class="sermon-glass">
+          <span class="kicker">Latest Sermon</span>
+          {% if featured %}
+            <h2>{{ featured.title }}</h2>
+            <p class="who">
+              {% set bits = [featured.preacher, featured.scripture,
+                             featured.preached_on|nicedate]|select|list %}
+              {{ bits|join(' · ') }}
+            </p>
+            <div class="sermon-btns">
+              <a href="{{ url_for('sermon_detail', sermon_id=featured.id) }}" class="btn btn-orange">Watch sermon</a>
+              <a href="{{ url_for('sermons') }}" class="btn btn-white">All sermons</a>
+            </div>
+          {% else %}
+            <h2>Sermons coming soon</h2>
+            <p class="who">Truth Baptist Church, Abuja</p>
+            <div class="sermon-btns">
+              <a href="{{ url_for('sermons') }}" class="btn btn-orange">Visit sermon page</a>
+            </div>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MINISTRIES -->
+<section id="ministries">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Ministries</h2>
+      <p>Truth Baptist Church exists to glorify God by making disciples in Abuja and around the world.</p>
+    </div>
+    <div class="min-grid">
+      {% for m in ministries %}
+      <div class="min-card">
+        {% if m.image %}
+        <div class="min-img {{ 'is-logo' if m.image_is_logo else 'has-photo' }}"
+             style="background-image:url('{{ url_for('static', filename='uploads/' ~ m.image) }}')"></div>
+        {% else %}
+        <div class="min-img {{ m.accent }}">{{ m.icon }}</div>
+        {% endif %}
+        <div class="min-body">
+          <h3>{{ m.headline or m.name }}</h3>
+          <span class="label">{{ m.name }}</span>
+          <p>{{ m.description }}</p>
+          <a href="{{ url_for('ministries') }}#{{ m.slug }}" class="link-arrow">Learn More</a>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+    <div style="text-align:center;margin-top:44px">
+      <a href="{{ url_for('ministries') }}" class="btn btn-black">See all ministries</a>
+    </div>
+  </div>
+</section>
+
+<!-- EVENTS MARQUEE -->
+<section class="connect">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Discover more ways to connect</h2>
+      <p>There is always something happening — conferences, outreach, camps and training.</p>
+    </div>
+  </div>
+  {% if events %}
+  <div class="marquee">
+    {% for pass_n in [1, 2] %}
+      {% for e in events %}
+      <a href="{{ url_for('events') }}" class="promo p{{ loop.index0 % 4 + 1 }}">
+        <b>{{ e.title }}</b>
+        <span>{{ e.when }}</span>
+      </a>
+      {% endfor %}
+    {% endfor %}
+  </div>
+  {% else %}
+  <div class="wrap"><p class="empty">No upcoming events posted yet.</p></div>
+  {% endif %}
+</section>
+
+<!-- STAFF -->
+{% if staff %}
+<section id="leadership">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Leadership</h2>
+      <p>The pastors, missionaries and workers who serve this church family.</p>
+    </div>
+    <div class="staff-grid">
+      {% for p in staff %}
+      <article class="staff-card">
+        {% if p.photo %}
+        <div class="staff-photo" style="background-image:url('{{ url_for('static', filename='uploads/' ~ p.photo) }}')"></div>
+        {% else %}
+        <div class="staff-photo initials">{{ p.initials }}</div>
+        {% endif %}
+        <h3>{{ p.name }}</h3>
+        {% if p.role %}<span class="staff-role">{{ p.role }}</span>{% endif %}
+        {% if p.org %}<span class="staff-org">{{ p.org }}</span>{% endif %}
+        {% if p.newsletter_url %}
+        <a href="{{ p.newsletter_url }}" target="_blank" rel="noopener" class="link-arrow"
+           style="font-size:.83rem">📬 Prayer Letters</a>
+        {% endif %}
+      </article>
+      {% endfor %}
+    </div>
+    <div style="text-align:center;margin-top:40px">
+      <a href="{{ url_for('about') }}" class="btn btn-outline">Learn More</a>
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<!-- GET INVOLVED -->
+<section class="involved" id="involved">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>How to get involved</h2>
+      <p>See how God can use your gifts to make an eternal impact.</p>
+    </div>
+    <div class="inv-grid">
+      <div class="inv-card">
+        <div class="inv-img">🙌</div>
+        <div class="inv-body">
+          <h3>Volunteer</h3>
+          <p>Serve on a ministry team and help advance the Gospel in Abuja.</p>
+          <a href="{{ url_for('ministries') }}" class="link-arrow">Learn more</a>
+        </div>
+      </div>
+      <div class="inv-card">
+        <div class="inv-img">🧭</div>
+        <div class="inv-body">
+          <h3>Lead</h3>
+          <p>Lead a house fellowship, teach a Bible club, or mentor young believers.</p>
+          <a href="{{ url_for('contact') }}" class="link-arrow">Learn more</a>
+        </div>
+      </div>
+      <div class="inv-card">
+        <div class="inv-img">💛</div>
+        <div class="inv-body">
+          <h3>Give</h3>
+          <p>Support the work of the ministry at home and missions abroad.</p>
+          <a href="{{ url_for('giving') }}" class="link-arrow">Learn more</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="visit">
+  <div class="wrap">
+    <h2>We'll save you a seat.</h2>
+    <p>Over 350 people worship with us every Sunday morning. Whoever you are, there's a place for you here.</p>
+    <div class="visit-times">
+      <div><b>9:00 AM</b><span>Sunday School</span></div>
+      <div><b>10:00 AM</b><span>Morning Worship</span></div>
+      <div><b>Thu 6:30 PM</b><span>Bible Study &amp; Prayer</span></div>
+    </div>
+    <a href="{{ url_for('contact') }}" class="btn btn-black">Plan your visit</a>
+  </div>
+</section>
+<!-- SERVICE TIMES + LOCATION -->
+<section class="times-strip">
+  <div class="wrap times-grid-2">
+    <div class="glass-panel">
+      <h3 class="panel-title">Service Times</h3>
+      {% for day, entries in schedule %}
+      <div class="sched-day light">
+        <b>{{ day }}</b>
+        {% for name, time in entries %}
+        <div class="sched-row"><span>{{ name }}</span><em>{{ time or '—' }}</em></div>
+        {% endfor %}
+      </div>
+      {% endfor %}
+    </div>
+    <div class="glass-panel">
+      <h3 class="panel-title">Location</h3>
+      <p style="font-size:1.05rem;font-weight:600;margin-bottom:4px">{{ church.full_name }}</p>
+      <p style="color:var(--grey);margin-bottom:18px">{{ church.address }}</p>
+      <a href="https://maps.google.com/maps?q={{ map_query|urlencode }}" target="_blank"
+         rel="noopener" class="btn btn-outline">Get Directions</a>
+      <div class="home-map">
+        <iframe title="Map to {{ church.name }}" loading="lazy" allowfullscreen
+          src="https://maps.google.com/maps?q={{ map_query|urlencode }}&output=embed&z=12"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

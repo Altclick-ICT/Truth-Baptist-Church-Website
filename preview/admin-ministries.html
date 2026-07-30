@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ministries · Truth Baptist Church</title>
+<link rel="stylesheet" href="static/css/style.css">
+</head>
+<body class="admin-body">
+
+<div class="admin-shell">
+  <aside class="admin-side" id="adminSide">
+    <a href="admin-dashboard.html" class="logo" style="color:#fff;margin-bottom:26px">
+      <span class="logo-mark">T</span><span>Truth Baptist<small>Admin</small></span>
+    </a>
+    <a href="admin-dashboard.html" class="slink ">◱ Dashboard</a>
+    <a href="admin-sermons.html"   class="slink ">▶ Sermons</a>
+    <a href="admin-events.html"    class="slink ">◷ Events</a>
+    <a href="admin-ministries.html" class="slink on">✦ Ministries</a>
+    <a href="admin-staff.html"     class="slink ">☺ Leadership</a>
+    <a href="/admin/messages"  class="slink ">✉ Messages</a>
+    <a href="/admin/donations" class="slink ">₦ Giving</a>
+    <div class="side-foot">
+      <a href="/admin/password" class="slink">⚙ Change password</a>
+      <a href="index.html" class="slink" target="_blank">↗ View site</a>
+      <a href="/admin/logout" class="slink danger">⏻ Sign out</a>
+    </div>
+  </aside>
+
+  <main class="admin-main">
+    <div class="admin-top">
+      <button class="menu-btn" id="sideBtn" aria-label="Menu">☰</button>
+      <h1>Ministries</h1>
+      <span class="who-am-i">truthbaptistabuja@yahoo.com</span>
+    </div>
+
+    
+      
+    
+
+    
+<div class="quick-actions"><a href="/admin/ministries/new" class="btn btn-orange">+ Add ministry</a></div>
+<div class="glass-panel table-wrap">
+  
+  <table class="admin-table">
+    <thead><tr><th>#</th><th>Ministry</th><th>Sub-ministries</th><th>Homepage</th><th>Status</th><th></th></tr></thead>
+    <tbody>
+      
+      <tr>
+        <td class="muted">0</td>
+        <td><b>👧 Children&#39;s Ministry</b>
+            <div class="muted">/ministries#children-s-ministry</div></td>
+        <td>3</td>
+        <td><span class="pill ok">shown</span></td>
+        <td><span class="pill ok">live</span></td>
+        <td class="actions">
+          <a href="/admin/ministries/1/edit" class="mini">Edit</a>
+          <form method="POST" action="/admin/ministries/1/delete"
+                onsubmit="return confirm('Delete this ministry and all its sub-ministries?')">
+            <button class="mini danger" type="submit">Delete</button>
+          </form>
+        </td>
+      </tr>
+      
+      <tr>
+        <td class="muted">1</td>
+        <td><b>🔥 Youth Ministry</b>
+            <div class="muted">/ministries#youth-ministry</div></td>
+        <td>3</td>
+        <td><span class="pill ok">shown</span></td>
+        <td><span class="pill ok">live</span></td>
+        <td class="actions">
+          <a href="/admin/ministries/2/edit" class="mini">Edit</a>
+          <form method="POST" action="/admin/ministries/2/delete"
+                onsubmit="return confirm('Delete this ministry and all its sub-ministries?')">
+            <button class="mini danger" type="submit">Delete</button>
+          </form>
+        </td>
+      </tr>
+      
+      <tr>
+        <td class="muted">2</td>
+        <td><b>⛓ Prison Ministry</b>
+            <div class="muted">/ministries#prison-ministry</div></td>
+        <td>2</td>
+        <td><span class="pill ok">shown</span></td>
+        <td><span class="pill ok">live</span></td>
+        <td class="actions">
+          <a href="/admin/ministries/3/edit" class="mini">Edit</a>
+          <form method="POST" action="/admin/ministries/3/delete"
+                onsubmit="return confirm('Delete this ministry and all its sub-ministries?')">
+            <button class="mini danger" type="submit">Delete</button>
+          </form>
+        </td>
+      </tr>
+      
+      <tr>
+        <td class="muted">3</td>
+        <td><b>📖 Providence Baptist Seminary</b>
+            <div class="muted">/ministries#providence-baptist-seminary</div></td>
+        <td>2</td>
+        <td><span class="pill ok">shown</span></td>
+        <td><span class="pill ok">live</span></td>
+        <td class="actions">
+          <a href="/admin/ministries/4/edit" class="mini">Edit</a>
+          <form method="POST" action="/admin/ministries/4/delete"
+                onsubmit="return confirm('Delete this ministry and all its sub-ministries?')">
+            <button class="mini danger" type="submit">Delete</button>
+          </form>
+        </td>
+      </tr>
+      
+      <tr>
+        <td class="muted">4</td>
+        <td><b>📣 Soul-Winning &amp; Leadership Conference</b>
+            <div class="muted">/ministries#soul-winning-leadership-conference</div></td>
+        <td>4</td>
+        <td><span class="pill ok">shown</span></td>
+        <td><span class="pill ok">live</span></td>
+        <td class="actions">
+          <a href="/admin/ministries/5/edit" class="mini">Edit</a>
+          <form method="POST" action="/admin/ministries/5/delete"
+                onsubmit="return confirm('Delete this ministry and all its sub-ministries?')">
+            <button class="mini danger" type="submit">Delete</button>
+          </form>
+        </td>
+      </tr>
+      
+      <tr>
+        <td class="muted">5</td>
+        <td><b>⚡ S.M.I.T.E. Youth Camp</b>
+            <div class="muted">/ministries#s-m-i-t-e-youth-camp</div></td>
+        <td>5</td>
+        <td><span class="pill ok">shown</span></td>
+        <td><span class="pill ok">live</span></td>
+        <td class="actions">
+          <a href="/admin/ministries/6/edit" class="mini">Edit</a>
+          <form method="POST" action="/admin/ministries/6/delete"
+                onsubmit="return confirm('Delete this ministry and all its sub-ministries?')">
+            <button class="mini danger" type="submit">Delete</button>
+          </form>
+        </td>
+      </tr>
+      
+      <tr>
+        <td class="muted">6</td>
+        <td><b>🌍 Outreach &amp; Missions</b>
+            <div class="muted">/ministries#outreach-missions</div></td>
+        <td>2</td>
+        <td><span class="pill ok">shown</span></td>
+        <td><span class="pill ok">live</span></td>
+        <td class="actions">
+          <a href="/admin/ministries/7/edit" class="mini">Edit</a>
+          <form method="POST" action="/admin/ministries/7/delete"
+                onsubmit="return confirm('Delete this ministry and all its sub-ministries?')">
+            <button class="mini danger" type="submit">Delete</button>
+          </form>
+        </td>
+      </tr>
+      
+    </tbody>
+  </table>
+  
+</div>
+
+  </main>
+</div>
+
+<script>
+var sb=document.getElementById('sideBtn');
+if(sb){sb.addEventListener('click',function(){document.getElementById('adminSide').classList.toggle('open');});}
+</script>
+</body>
+</html>

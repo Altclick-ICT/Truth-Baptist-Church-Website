@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Edit Ministry · Truth Baptist Church</title>
+<link rel="stylesheet" href="static/css/style.css">
+</head>
+<body class="admin-body">
+
+<div class="admin-shell">
+  <aside class="admin-side" id="adminSide">
+    <a href="admin-dashboard.html" class="logo" style="color:#fff;margin-bottom:26px">
+      <span class="logo-mark">T</span><span>Truth Baptist<small>Admin</small></span>
+    </a>
+    <a href="admin-dashboard.html" class="slink ">◱ Dashboard</a>
+    <a href="admin-sermons.html"   class="slink ">▶ Sermons</a>
+    <a href="admin-events.html"    class="slink ">◷ Events</a>
+    <a href="admin-ministries.html" class="slink on">✦ Ministries</a>
+    <a href="admin-staff.html"     class="slink ">☺ Leadership</a>
+    <a href="/admin/messages"  class="slink ">✉ Messages</a>
+    <a href="/admin/donations" class="slink ">₦ Giving</a>
+    <div class="side-foot">
+      <a href="/admin/password" class="slink">⚙ Change password</a>
+      <a href="index.html" class="slink" target="_blank">↗ View site</a>
+      <a href="/admin/logout" class="slink danger">⏻ Sign out</a>
+    </div>
+  </aside>
+
+  <main class="admin-main">
+    <div class="admin-top">
+      <button class="menu-btn" id="sideBtn" aria-label="Menu">☰</button>
+      <h1>Edit ministry</h1>
+      <span class="who-am-i">truthbaptistabuja@yahoo.com</span>
+    </div>
+
+    
+      
+    
+
+    
+
+<form method="POST" enctype="multipart/form-data" class="glass-panel form-wide">
+  <div class="field-row">
+    <div class="field"><label for="name">Ministry name *</label>
+      <input id="name" name="name" required value="S.M.I.T.E. Youth Camp"
+             placeholder="e.g. Children's Ministry"></div>
+    <div class="field"><label for="short_label">Short label (jump bar)</label>
+      <input id="short_label" name="short_label" value="S.M.I.T.E."
+             placeholder="e.g. Children"></div>
+  </div>
+
+  <div class="field"><label for="headline">Card headline (homepage)</label>
+    <input id="headline" name="headline" value="Equipping teenagers to reach children for Christ."
+           placeholder="e.g. Reaching the next generation with the Gospel."></div>
+
+  <div class="field"><label for="description">Card blurb (homepage, 1-2 lines)</label>
+    <textarea id="description" name="description" rows="2">A five-day training camp where young people learn to run Bible clubs and win souls — then practise it the same week.</textarea></div>
+
+  <div class="field"><label for="intro">Full introduction (ministries page)</label>
+    <textarea id="intro" name="intro" rows="5">S.M.I.T.E. stands for the Student Missions Institute for Training in Evangelism. It is a five-day camp where teenagers from Bible-believing churches across Nigeria do more than listen to preaching — they are trained to reach others. Mornings are given to instruction in running Bible clubs, leading a child to Christ, teaching a Bible story, Scripture memory, leading singing and using evangelism tools. Afternoons put that training straight to work as teams go out and conduct Bible clubs in the surrounding area. Evenings close with preaching, special singing and drama presentations from the churches represented. The National camp is hosted here in Nyanya-Abuja, with regional camps elsewhere in Nigeria and sister camps in Kenya, Uganda, Ghana and Tanzania.</textarea></div>
+
+  <div class="field"><label for="scripture">Scripture verse (optional)</label>
+    <input id="scripture" name="scripture" value="&#34;Let no man despise thy youth; but be thou an example.&#34; — 1 Timothy 4:12"
+           placeholder='e.g. "Suffer little children to come unto me." — Matthew 19:14'></div>
+
+  <div class="field-row">
+    <div class="field"><label for="icon">Icon (emoji)</label>
+      <input id="icon" name="icon" maxlength="4" value="⚡"></div>
+    <div class="field"><label for="accent">Colour</label>
+      <select id="accent" name="accent">
+        
+        <option value="m1" >Orange</option>
+        
+        <option value="m2" selected>Blue</option>
+        
+        <option value="m3" >Green</option>
+        
+        <option value="m4" >Purple</option>
+        
+        <option value="m5" >Gold</option>
+        
+        <option value="m6" >Red</option>
+        
+      </select></div>
+  </div>
+
+  <div class="field-row">
+    <div class="field"><label for="sort_order">Display order</label>
+      <input id="sort_order" type="number" name="sort_order" value="6"></div>
+    <div class="field"><label for="slug">URL anchor</label>
+      <input id="slug" name="slug" value="s-m-i-t-e-youth-camp" placeholder="auto from name">
+      <small class="hint">Leave blank to generate automatically.</small></div>
+  </div>
+
+  <div class="field"><label for="image">Ministry photo</label>
+    <input id="image" type="file" name="image" accept="image/*">
+    <small class="hint">Shown on the homepage card and across the top of this
+      ministry's section. Landscape photos at least 1200px wide look best.
+      Please make sure you have consent before uploading photos that show
+      children.</small>
+    <small class="hint">Current: ministries/smite-logo.jpg</small></div>
+
+  <div class="field"><label for="contact_note">Contact note (optional)</label>
+    <input id="contact_note" name="contact_note" value="Pastors: if you would like to build a youth ministry in your church, let us equip your young people at S.M.I.T.E. Contact us with the number attending as early as possible."
+           placeholder="e.g. Speak to Bro. John if you'd like to join this team."></div>
+
+  <div class="field-row">
+    <div class="field"><label for="link_url">External link</label>
+      <input id="link_url" name="link_url" value=""></div>
+    <div class="field"><label for="link_label">Link text</label>
+      <input id="link_label" name="link_label" value=""
+             placeholder="Learn More"></div>
+  </div>
+
+  <label class="check"><input type="checkbox" name="image_is_logo" value="1"
+    checked> This image is a logo or crest
+    (fit it inside the frame instead of cropping to fill)</label>
+  <label class="check"><input type="checkbox" name="published" value="1"
+    checked> Publish on the website</label>
+  <label class="check"><input type="checkbox" name="show_on_home" value="1"
+    checked> Show as a card on the homepage</label>
+
+  <div class="form-actions">
+    <button type="submit" class="btn btn-orange">Save ministry</button>
+    <a href="admin-ministries.html" class="btn btn-outline">Back to list</a>
+  </div>
+</form>
+
+
+<div class="glass-panel form-wide" style="margin-top:24px">
+  <h3 class="panel-title">Sub-ministries (5)</h3>
+  <p class="muted" style="margin-bottom:20px">
+    These appear as cards inside this section on the ministries page —
+    for example "Sunday School", "Awana", or "Vacation Bible School".
+  </p>
+
+  
+  <form method="POST" action="/admin/items/17/update" class="sub-edit">
+    <div class="field-row">
+      <div class="field"><label>Name</label><input name="name" value="Morning Training"></div>
+      <div class="field"><label>Order</label><input type="number" name="sort_order" value="0"></div>
+    </div>
+    <div class="field-row">
+      <div class="field"><label>Meeting time</label>
+        <input name="meeting_time" value="Daily, from 9:00 AM" placeholder="Thursdays, 5:00 PM"></div>
+      <div class="field"><label>Age range</label>
+        <input name="age_range" value="Teenagers" placeholder="Ages 3 - Primary 6"></div>
+    </div>
+    <div class="field"><label>Description</label>
+      <textarea name="description" rows="3">Instruction in conducting Bible clubs, winning children to Christ, teaching Bible stories, Scripture memory, leading songs and using evangelism tools.</textarea></div>
+    <label class="check"><input type="checkbox" name="published" value="1" checked> Published</label>
+    <div class="sub-actions">
+      <button type="submit" class="mini">Save changes</button>
+    </div>
+  </form>
+  <form method="POST" action="/admin/items/17/delete"
+        onsubmit="return confirm('Delete this sub-ministry?')" style="margin:-10px 0 22px">
+    <button class="mini danger" type="submit">Delete "Morning Training"</button>
+  </form>
+  
+  <form method="POST" action="/admin/items/18/update" class="sub-edit">
+    <div class="field-row">
+      <div class="field"><label>Name</label><input name="name" value="Afternoon Bible Clubs"></div>
+      <div class="field"><label>Order</label><input type="number" name="sort_order" value="1"></div>
+    </div>
+    <div class="field-row">
+      <div class="field"><label>Meeting time</label>
+        <input name="meeting_time" value="Daily" placeholder="Thursdays, 5:00 PM"></div>
+      <div class="field"><label>Age range</label>
+        <input name="age_range" value="All campers" placeholder="Ages 3 - Primary 6"></div>
+    </div>
+    <div class="field"><label>Description</label>
+      <textarea name="description" rows="3">Campers go out in teams to run Bible clubs in the local area, putting the morning&#39;s training into practice the very same day.</textarea></div>
+    <label class="check"><input type="checkbox" name="published" value="1" checked> Published</label>
+    <div class="sub-actions">
+      <button type="submit" class="mini">Save changes</button>
+    </div>
+  </form>
+  <form method="POST" action="/admin/items/18/delete"
+        onsubmit="return confirm('Delete this sub-ministry?')" style="margin:-10px 0 22px">
+    <button class="mini danger" type="submit">Delete "Afternoon Bible Clubs"</button>
+  </form>
+  
+  <form method="POST" action="/admin/items/19/update" class="sub-edit">
+    <div class="field-row">
+      <div class="field"><label>Name</label><input name="name" value="Evening Services"></div>
+      <div class="field"><label>Order</label><input type="number" name="sort_order" value="2"></div>
+    </div>
+    <div class="field-row">
+      <div class="field"><label>Meeting time</label>
+        <input name="meeting_time" value="Daily" placeholder="Thursdays, 5:00 PM"></div>
+      <div class="field"><label>Age range</label>
+        <input name="age_range" value="Everyone" placeholder="Ages 3 - Primary 6"></div>
+    </div>
+    <div class="field"><label>Description</label>
+      <textarea name="description" rows="3">Preaching from Nigerian pastors and visiting preachers, with song specials and dramas presented by the churches attending.</textarea></div>
+    <label class="check"><input type="checkbox" name="published" value="1" checked> Published</label>
+    <div class="sub-actions">
+      <button type="submit" class="mini">Save changes</button>
+    </div>
+  </form>
+  <form method="POST" action="/admin/items/19/delete"
+        onsubmit="return confirm('Delete this sub-ministry?')" style="margin:-10px 0 22px">
+    <button class="mini danger" type="submit">Delete "Evening Services"</button>
+  </form>
+  
+  <form method="POST" action="/admin/items/20/update" class="sub-edit">
+    <div class="field-row">
+      <div class="field"><label>Name</label><input name="name" value="Memory Verses"></div>
+      <div class="field"><label>Order</label><input type="number" name="sort_order" value="3"></div>
+    </div>
+    <div class="field-row">
+      <div class="field"><label>Meeting time</label>
+        <input name="meeting_time" value="Before camp" placeholder="Thursdays, 5:00 PM"></div>
+      <div class="field"><label>Age range</label>
+        <input name="age_range" value="Every camper" placeholder="Ages 3 - Primary 6"></div>
+    </div>
+    <div class="field"><label>Description</label>
+      <textarea name="description" rows="3">Campers arrive having memorised a set list of passages: Romans 3:23, Romans 6:23, 2 Peter 3:18, Hebrews 9:22, Revelation 3:20, John 14:2-3 and 1 John 1:9.</textarea></div>
+    <label class="check"><input type="checkbox" name="published" value="1" checked> Published</label>
+    <div class="sub-actions">
+      <button type="submit" class="mini">Save changes</button>
+    </div>
+  </form>
+  <form method="POST" action="/admin/items/20/delete"
+        onsubmit="return confirm('Delete this sub-ministry?')" style="margin:-10px 0 22px">
+    <button class="mini danger" type="submit">Delete "Memory Verses"</button>
+  </form>
+  
+  <form method="POST" action="/admin/items/21/update" class="sub-edit">
+    <div class="field-row">
+      <div class="field"><label>Name</label><input name="name" value="Registration"></div>
+      <div class="field"><label>Order</label><input type="number" name="sort_order" value="4"></div>
+    </div>
+    <div class="field-row">
+      <div class="field"><label>Meeting time</label>
+        <input name="meeting_time" value="Confirm in advance" placeholder="Thursdays, 5:00 PM"></div>
+      <div class="field"><label>Age range</label>
+        <input name="age_range" value="Participating churches" placeholder="Ages 3 - Primary 6"></div>
+    </div>
+    <div class="field"><label>Description</label>
+      <textarea name="description" rows="3">Churches should confirm attendance numbers ahead of time by call, text or email. Camp begins Monday at 9:00 AM, so campers are encouraged to arrive for the Sunday evening service.</textarea></div>
+    <label class="check"><input type="checkbox" name="published" value="1" checked> Published</label>
+    <div class="sub-actions">
+      <button type="submit" class="mini">Save changes</button>
+    </div>
+  </form>
+  <form method="POST" action="/admin/items/21/delete"
+        onsubmit="return confirm('Delete this sub-ministry?')" style="margin:-10px 0 22px">
+    <button class="mini danger" type="submit">Delete "Registration"</button>
+  </form>
+  
+
+  <hr class="rule">
+  <h3 class="panel-title">Add a sub-ministry</h3>
+  <form method="POST" action="/admin/ministries/7/items/add">
+    <div class="field-row">
+      <div class="field"><label for="i-name">Name *</label>
+        <input id="i-name" name="name" required placeholder="e.g. Sunday School"></div>
+      <div class="field"><label for="i-time">Meeting time</label>
+        <input id="i-time" name="meeting_time" placeholder="Sundays, 9:00 AM"></div>
+    </div>
+    <div class="field"><label for="i-age">Age range</label>
+      <input id="i-age" name="age_range" placeholder="Ages 3 - Primary 6"></div>
+    <div class="field"><label for="i-desc">Description</label>
+      <textarea id="i-desc" name="description" rows="3"></textarea></div>
+    <button type="submit" class="btn btn-black">+ Add sub-ministry</button>
+  </form>
+</div>
+
+
+  </main>
+</div>
+
+<script>
+var sb=document.getElementById('sideBtn');
+if(sb){sb.addEventListener('click',function(){document.getElementById('adminSide').classList.toggle('open');});}
+</script>
+</body>
+</html>

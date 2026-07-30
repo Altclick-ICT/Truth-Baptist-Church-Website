@@ -1,0 +1,87 @@
+{% extends "admin/layout.html" %}
+{% set active = 'events' %}
+{% block title %}{{ 'Edit' if event and event.id else 'New' }} Event{% endblock %}
+{% block heading %}{{ 'Edit event' if event and event.id else 'Add an event' }}{% endblock %}
+{% block content %}
+<form method="POST" enctype="multipart/form-data" class="glass-panel form-wide">
+  <div class="field"><label for="title">Event title *</label>
+    <input id="title" name="title" required value="{{ event.title if event else '' }}"></div>
+
+  <div class="field"><label for="kind">What kind of event is this?</label>
+    <select id="kind" name="kind" onchange="tibcKind()">
+      {% set k = event.kind if event else 'once' %}
+      <option value="once"    {{ 'selected' if k=='once' }}>One-off — happens on a specific date</option>
+      <option value="weekly"  {{ 'selected' if k=='weekly' }}>Weekly — same day every week</option>
+      <option value="monthly" {{ 'selected' if k=='monthly' }}>Monthly — e.g. first Sunday</option>
+      <option value="annual"  {{ 'selected' if k=='annual' }}>Annual — conference or camp, dates may be TBA</option>
+    </select></div>
+
+  <div class="field-row" id="row-once">
+    <div class="field"><label for="starts_on">Date</label>
+      <input id="starts_on" type="date" name="starts_on"
+             value="{{ event.starts_on.isoformat() if event and event.starts_on else '' }}"></div>
+    <div class="field"><label for="start_time">Time</label>
+      <input id="start_time" name="start_time" value="{{ event.start_time if event else '' }}"
+             placeholder="e.g. 10:00 AM"></div>
+  </div>
+
+  <div class="field" id="row-weekly">
+    <label for="weekday">Day of the week</label>
+    <select id="weekday" name="weekday">
+      <option value="">— choose —</option>
+      {% for i, d in [(6,'Sunday'),(0,'Monday'),(1,'Tuesday'),(2,'Wednesday'),
+                      (3,'Thursday'),(4,'Friday'),(5,'Saturday')] %}
+      <option value="{{ i }}" {{ 'selected' if event and event.weekday == i }}>{{ d }}</option>
+      {% endfor %}
+    </select>
+    <small class="hint">Weekly events are listed Sunday first, matching the church week.</small>
+  </div>
+
+  <div class="field" id="row-annual">
+    <label for="typical_month">Month it normally falls in</label>
+    <select id="typical_month" name="typical_month">
+      <option value="">— not sure —</option>
+      {% for i in range(1, 13) %}
+      <option value="{{ i }}" {{ 'selected' if event and event.typical_month == i }}>
+        {{ ['','January','February','March','April','May','June','July','August',
+            'September','October','November','December'][i] }}</option>
+      {% endfor %}
+    </select>
+    <small class="hint">Used to order annual programmes through the year, even before exact dates are known.</small>
+  </div>
+
+  <div class="field"><label for="date_note">Timing note</label>
+    <input id="date_note" name="date_note" value="{{ event.date_note if event else '' }}"
+           placeholder="e.g. Dates to be announced  ·  First Sunday of the month, 5:00 PM">
+    <small class="hint">Shown in place of a date. Use this for "dates to be announced" or monthly patterns.</small></div>
+
+  <div class="field"><label for="location">Location</label>
+    <input id="location" name="location" value="{{ event.location if event else '' }}"
+           placeholder="e.g. Truth Baptist Church, Nyanya-Abuja"></div>
+
+  <div class="field"><label for="description">Description</label>
+    <textarea id="description" name="description" rows="4">{{ event.description if event else '' }}</textarea></div>
+
+  <div class="field"><label for="image">Event image</label>
+    <input id="image" type="file" name="image" accept="image/*">
+    {% if event and event.image %}<small class="hint">Current: {{ event.image }}</small>{% endif %}</div>
+
+  <label class="check"><input type="checkbox" name="published" value="1"
+    {{ 'checked' if not event or event.published }}> Publish on the website</label>
+
+  <div class="form-actions">
+    <button type="submit" class="btn btn-orange">Save event</button>
+    <a href="{{ url_for('admin_events') }}" class="btn btn-outline">Cancel</a>
+  </div>
+</form>
+
+<script>
+function tibcKind(){
+  var k=document.getElementById('kind').value;
+  document.getElementById('row-once').style.display   = (k==='once')   ? '' : 'none';
+  document.getElementById('row-weekly').style.display = (k==='weekly') ? '' : 'none';
+  document.getElementById('row-annual').style.display = (k==='annual') ? '' : 'none';
+}
+tibcKind();
+</script>
+{% endblock %}

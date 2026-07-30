@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{% block title %}Welcome Home{% endblock %} · {{ church.full_name }}</title>
+<meta name="description" content="{% block description %}{{ church.full_name }}, Abuja. Grow in your faith, connect with others, and discover your calling.{% endblock %}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+{% block head %}{% endblock %}
+</head>
+<body>
+
+<nav>
+  <div class="wrap nav-inner">
+    <a href="{{ url_for('index') }}" class="logo">
+      <img class="logo-img" src="{{ url_for('static', filename='img/tbc-logo.jpg') }}"
+           alt="{{ church.full_name }}">
+      <span>Truth Baptist<small>Church Ministries</small></span>
+    </a>
+
+    <div class="nav-links">
+      <a href="{{ url_for('index') }}">Home</a>
+
+      <div class="has-drop">
+        <button class="drop-toggle" aria-expanded="false">About ▾</button>
+        <div class="drop">
+          <a href="{{ url_for('about') }}">Leadership</a>
+          <a href="{{ url_for('about') }}#beliefs">Purpose &amp; Beliefs</a>
+          <a href="{{ url_for('index') }}#visit">What to Expect</a>
+        </div>
+      </div>
+
+      <div class="has-drop">
+        <button class="drop-toggle" aria-expanded="false">Ministries ▾</button>
+        <div class="drop">
+          <a href="{{ url_for('ministries') }}">Our Ministries</a>
+          <a href="{{ url_for('ministries') }}#outreach">Outreach &amp; Missions</a>
+          <a href="{{ url_for('ministries') }}#seminary">Bible Seminary</a>
+        </div>
+      </div>
+
+      <div class="has-drop">
+        <button class="drop-toggle" aria-expanded="false">Media ▾</button>
+        <div class="drop">
+          <a href="{{ url_for('sermons') }}">Sermons</a>
+          <a href="{{ church.facebook }}" target="_blank" rel="noopener">Watch on Facebook</a>
+        </div>
+      </div>
+
+      <a href="{{ url_for('events') }}">Events</a>
+      <a href="{{ url_for('contact') }}">Contact</a>
+    </div>
+
+    <a href="{{ url_for('giving') }}" class="btn btn-orange nav-give">Give</a>
+    <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false">☰</button>
+  </div>
+</nav>
+
+<div class="drawer-scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-hidden="true">
+  <div class="drawer-head">
+    <a href="{{ url_for('index') }}" class="logo" style="color:#fff">
+      <img class="logo-img on-dark" src="{{ url_for('static', filename='img/tbc-logo.jpg') }}"
+           alt=""> Truth Baptist</a>
+    <button class="drawer-close" id="drawerClose" aria-label="Close menu">✕</button>
+  </div>
+  <a href="{{ url_for('index') }}" class="dlink">Home</a>
+  <a href="{{ url_for('ministries') }}" class="dlink">Our Ministries</a>
+  <a href="{{ url_for('about') }}" class="dlink">Leadership &amp; Beliefs</a>
+  <a href="{{ url_for('sermons') }}" class="dlink">Sermons</a>
+  <a href="{{ url_for('events') }}" class="dlink">Events</a>
+  <a href="{{ url_for('contact') }}" class="dlink">Contact</a>
+  <a href="{{ url_for('giving') }}" class="btn btn-orange">Give Online</a>
+  <div class="drawer-foot">
+    <a href="tel:{{ church.phone_intl }}">{{ church.phone }}</a>
+    <a href="mailto:{{ church.email }}">{{ church.email }}</a>
+    <span>{{ church.address }}</span>
+  </div>
+</aside>
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+  <div class="flash-wrap">
+    {% for category, msg in messages %}
+      <div class="flash flash-{{ category }}">{{ msg }}</div>
+    {% endfor %}
+  </div>
+  {% endif %}
+{% endwith %}
+
+{% block content %}{% endblock %}
+
+<footer>
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-block">
+        <h4>{{ church.full_name }}</h4>
+        <p class="foot-addr">{{ church.address }}</p>
+        <p class="foot-addr" style="font-size:.85rem;opacity:.75">Postal: {{ church.postal }}</p>
+        <a href="https://maps.google.com/maps?q={{ map_query|urlencode }}"
+           target="_blank" rel="noopener" class="link-arrow">Get Directions</a>
+        <div class="foot-map">
+          <iframe title="Map to {{ church.name }}" loading="lazy" allowfullscreen
+            src="https://maps.google.com/maps?q={{ map_query|urlencode }}&output=embed&z=12"></iframe>
+        </div>
+      </div>
+
+      <div class="foot-block">
+        <h4>Service Schedule</h4>
+        {% for day, entries in schedule %}
+        <div class="sched-day">
+          <b>{{ day }}</b>
+          {% for name, time in entries %}
+          <div class="sched-row"><span>{{ name }}</span><em>{{ time or '—' }}</em></div>
+          {% endfor %}
+        </div>
+        {% endfor %}
+      </div>
+
+      <div class="foot-block">
+        <h4>Quick Links</h4>
+        <div class="quick-links">
+          <a href="{{ url_for('ministries') }}">Our Ministries</a>
+          <a href="{{ url_for('about') }}">Leadership</a>
+          <a href="{{ url_for('sermons') }}">Sermons</a>
+          <a href="{{ url_for('events') }}">Events</a>
+          <a href="{{ url_for('contact') }}">Contact</a>
+          <a href="{{ url_for('giving') }}">Give</a>
+        </div>
+        <h4 style="margin-top:26px">Get In Touch</h4>
+        <a class="foot-contact" href="tel:{{ church.phone_intl }}">📞 {{ church.phone }}</a>
+        <a class="foot-contact" href="mailto:{{ church.email }}">✉️ {{ church.email }}</a>
+        <a class="foot-contact" href="{{ church.facebook }}" target="_blank" rel="noopener">📘 Facebook</a>
+      </div>
+    </div>
+
+    <div class="foot-bottom">
+      <span>© {{ now.year }} {{ church.full_name }}, Abuja. All rights reserved.</span>
+      <span><i>"And ye shall know the truth, and the truth shall make you free." — John 8:32</i></span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var d=document.getElementById('drawer'), sc=document.getElementById('scrim'),
+      b=document.getElementById('menuBtn'), c=document.getElementById('drawerClose');
+  if(!d||!b) return;
+  function open(){d.classList.add('open');sc.classList.add('open');d.setAttribute('aria-hidden','false');
+    b.setAttribute('aria-expanded','true');document.body.style.overflow='hidden';}
+  function close(){d.classList.remove('open');sc.classList.remove('open');d.setAttribute('aria-hidden','true');
+    b.setAttribute('aria-expanded','false');document.body.style.overflow='';}
+  b.addEventListener('click',open); c.addEventListener('click',close); sc.addEventListener('click',close);
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
+  Array.prototype.forEach.call(d.querySelectorAll('a'),function(a){a.addEventListener('click',close);});
+})();
+
+/* keyboard-accessible dropdowns */
+(function(){
+  var toggles=document.querySelectorAll('.drop-toggle');
+  Array.prototype.forEach.call(toggles,function(t){
+    t.addEventListener('click',function(e){
+      e.stopPropagation();
+      var parent=t.parentElement, wasOpen=parent.classList.contains('open');
+      Array.prototype.forEach.call(document.querySelectorAll('.has-drop'),function(p){
+        p.classList.remove('open');
+        p.querySelector('.drop-toggle').setAttribute('aria-expanded','false');
+      });
+      if(!wasOpen){parent.classList.add('open');t.setAttribute('aria-expanded','true');}
+    });
+  });
+  document.addEventListener('click',function(){
+    Array.prototype.forEach.call(document.querySelectorAll('.has-drop'),function(p){
+      p.classList.remove('open');
+      p.querySelector('.drop-toggle').setAttribute('aria-expanded','false');
+    });
+  });
+})();
+
+setTimeout(function(){
+  Array.prototype.forEach.call(document.querySelectorAll('.flash'),function(el){
+    el.style.opacity='0';setTimeout(function(){el.remove();},400);});
+},6000);
+</script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

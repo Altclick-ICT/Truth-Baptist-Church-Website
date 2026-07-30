@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard · Truth Baptist Church</title>
+<link rel="stylesheet" href="static/css/style.css">
+</head>
+<body class="admin-body">
+
+<div class="admin-shell">
+  <aside class="admin-side" id="adminSide">
+    <a href="admin-dashboard.html" class="logo" style="color:#fff;margin-bottom:26px">
+      <span class="logo-mark">T</span><span>Truth Baptist<small>Admin</small></span>
+    </a>
+    <a href="admin-dashboard.html" class="slink on">◱ Dashboard</a>
+    <a href="admin-sermons.html"   class="slink ">▶ Sermons</a>
+    <a href="admin-events.html"    class="slink ">◷ Events</a>
+    <a href="admin-ministries.html" class="slink ">✦ Ministries</a>
+    <a href="admin-staff.html"     class="slink ">☺ Leadership</a>
+    <a href="/admin/messages"  class="slink ">✉ Messages</a>
+    <a href="/admin/donations" class="slink ">₦ Giving</a>
+    <div class="side-foot">
+      <a href="/admin/password" class="slink">⚙ Change password</a>
+      <a href="index.html" class="slink" target="_blank">↗ View site</a>
+      <a href="/admin/logout" class="slink danger">⏻ Sign out</a>
+    </div>
+  </aside>
+
+  <main class="admin-main">
+    <div class="admin-top">
+      <button class="menu-btn" id="sideBtn" aria-label="Menu">☰</button>
+      <h1>Dashboard</h1>
+      <span class="who-am-i">truthbaptistabuja@yahoo.com</span>
+    </div>
+
+    
+      
+    
+
+    
+<div class="stat-grid">
+  <div class="stat"><b>10</b><span>Sermons</span></div>
+  <div class="stat"><b>13</b><span>Upcoming events</span></div>
+  <div class="stat "><b>0</b><span>Unread messages</span></div>
+  <div class="stat"><b>₦0.00</b><span>Given (last 30 days)</span></div>
+</div>
+
+<div class="quick-actions">
+  <a href="/admin/sermons/new" class="btn btn-orange">+ Add sermon</a>
+  <a href="/admin/events/new" class="btn btn-black">+ Add event</a>
+</div>
+
+<div class="admin-cols">
+  <section class="glass-panel">
+    <h3 class="panel-title">Recent messages</h3>
+    <p class="muted">No messages yet.</p>
+  </section>
+
+  <section class="glass-panel">
+    <h3 class="panel-title">Recent giving</h3>
+    <p class="muted">No donations recorded yet.</p>
+  </section>
+</div>
+
+  </main>
+</div>
+
+<script>
+var sb=document.getElementById('sideBtn');
+if(sb){sb.addEventListener('click',function(){document.getElementById('adminSide').classList.toggle('open');});}
+</script>
+</body>
+</html>

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{% block title %}Admin{% endblock %} · Truth Baptist Church</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="admin-body">
+
+<div class="admin-shell">
+  <aside class="admin-side" id="adminSide">
+    <a href="{{ url_for('admin_dashboard') }}" class="logo" style="color:#fff;margin-bottom:26px">
+      <span class="logo-mark">T</span><span>Truth Baptist<small>Admin</small></span>
+    </a>
+    <a href="{{ url_for('admin_dashboard') }}" class="slink {{ 'on' if active=='dash' }}">◱ Dashboard</a>
+    <a href="{{ url_for('admin_sermons') }}"   class="slink {{ 'on' if active=='sermons' }}">▶ Sermons</a>
+    <a href="{{ url_for('admin_events') }}"    class="slink {{ 'on' if active=='events' }}">◷ Events</a>
+    <a href="{{ url_for('admin_ministries') }}" class="slink {{ 'on' if active=='ministries' }}">✦ Ministries</a>
+    <a href="{{ url_for('admin_staff') }}"     class="slink {{ 'on' if active=='staff' }}">☺ Leadership</a>
+    <a href="{{ url_for('admin_messages') }}"  class="slink {{ 'on' if active=='messages' }}">✉ Messages</a>
+    <a href="{{ url_for('admin_donations') }}" class="slink {{ 'on' if active=='donations' }}">₦ Giving</a>
+    <div class="side-foot">
+      <a href="{{ url_for('admin_password') }}" class="slink">⚙ Change password</a>
+      <a href="{{ url_for('index') }}" class="slink" target="_blank">↗ View site</a>
+      <a href="{{ url_for('admin_logout') }}" class="slink danger">⏻ Sign out</a>
+    </div>
+  </aside>
+
+  <main class="admin-main">
+    <div class="admin-top">
+      <button class="menu-btn" id="sideBtn" aria-label="Menu">☰</button>
+      <h1>{% block heading %}{% endblock %}</h1>
+      <span class="who-am-i">{{ current_user.email }}</span>
+    </div>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, msg in messages %}
+        <div class="flash flash-{{ category }}" style="position:static;margin-bottom:18px">{{ msg }}</div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    {% block content %}{% endblock %}
+  </main>
+</div>
+
+<script>
+var sb=document.getElementById('sideBtn');
+if(sb){sb.addEventListener('click',function(){document.getElementById('adminSide').classList.toggle('open');});}
+</script>
+</body>
+</html>

@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Leadership · Truth Baptist Church</title>
+<link rel="stylesheet" href="static/css/style.css">
+</head>
+<body class="admin-body">
+
+<div class="admin-shell">
+  <aside class="admin-side" id="adminSide">
+    <a href="admin-dashboard.html" class="logo" style="color:#fff;margin-bottom:26px">
+      <span class="logo-mark">T</span><span>Truth Baptist<small>Admin</small></span>
+    </a>
+    <a href="admin-dashboard.html" class="slink ">◱ Dashboard</a>
+    <a href="admin-sermons.html"   class="slink ">▶ Sermons</a>
+    <a href="admin-events.html"    class="slink ">◷ Events</a>
+    <a href="admin-ministries.html" class="slink ">✦ Ministries</a>
+    <a href="admin-staff.html"     class="slink on">☺ Leadership</a>
+    <a href="/admin/messages"  class="slink ">✉ Messages</a>
+    <a href="/admin/donations" class="slink ">₦ Giving</a>
+    <div class="side-foot">
+      <a href="/admin/password" class="slink">⚙ Change password</a>
+      <a href="index.html" class="slink" target="_blank">↗ View site</a>
+      <a href="/admin/logout" class="slink danger">⏻ Sign out</a>
+    </div>
+  </aside>
+
+  <main class="admin-main">
+    <div class="admin-top">
+      <button class="menu-btn" id="sideBtn" aria-label="Menu">☰</button>
+      <h1>Leadership</h1>
+      <span class="who-am-i">truthbaptistabuja@yahoo.com</span>
+    </div>
+
+    
+      
+    
+
+    
+<div class="quick-actions"><a href="/admin/staff/new" class="btn btn-orange">+ Add person</a></div>
+<div class="glass-panel table-wrap">
+  
+  <table class="admin-table">
+    <thead><tr><th>#</th><th>Name</th><th>Role</th><th>Photo</th><th>Status</th><th></th></tr></thead>
+    <tbody>
+      
+      <tr>
+        <td class="muted">0</td>
+        <td><b>Dr. Mark &amp; Sabrina Holmes</b></td>
+        <td>Missionary &amp; Founder</td>
+        <td><span class="pill ok">yes</span></td>
+        <td><span class="pill ok">live</span></td>
+        <td class="actions">
+          <a href="/admin/staff/1/edit" class="mini">Edit</a>
+          <form method="POST" action="/admin/staff/1/delete"
+                onsubmit="return confirm('Remove this person?')">
+            <button class="mini danger" type="submit">Delete</button>
+          </form>
+        </td>
+      </tr>
+      
+      <tr>
+        <td class="muted">1</td>
+        <td><b>Daniel &amp; Erin Lang</b></td>
+        <td>Missionary</td>
+        <td><span class="pill ok">yes</span></td>
+        <td><span class="pill ok">live</span></td>
+        <td class="actions">
+          <a href="/admin/staff/2/edit" class="mini">Edit</a>
+          <form method="POST" action="/admin/staff/2/delete"
+                onsubmit="return confirm('Remove this person?')">
+            <button class="mini danger" type="submit">Delete</button>
+          </form>
+        </td>
+      </tr>
+      
+      <tr>
+        <td class="muted">2</td>
+        <td><b>Caleb &amp; Emily Christiansen</b></td>
+        <td>Missionary</td>
+        <td><span class="pill ok">yes</span></td>
+        <td><span class="pill ok">live</span></td>
+        <td class="actions">
+          <a href="/admin/staff/3/edit" class="mini">Edit</a>
+          <form method="POST" action="/admin/staff/3/delete"
+                onsubmit="return confirm('Remove this person?')">
+            <button class="mini danger" type="submit">Delete</button>
+          </form>
+        </td>
+      </tr>
+      
+      <tr>
+        <td class="muted">3</td>
+        <td><b>[Add Senior Pastor]</b></td>
+        <td>Senior Pastor</td>
+        <td><span class="pill">initials</span></td>
+        <td><span class="pill ok">live</span></td>
+        <td class="actions">
+          <a href="/admin/staff/4/edit" class="mini">Edit</a>
+          <form method="POST" action="/admin/staff/4/delete"
+                onsubmit="return confirm('Remove this person?')">
+            <button class="mini danger" type="submit">Delete</button>
+          </form>
+        </td>
+      </tr>
+      
+    </tbody>
+  </table>
+  
+</div>
+
+  </main>
+</div>
+
+<script>
+var sb=document.getElementById('sideBtn');
+if(sb){sb.addEventListener('click',function(){document.getElementById('adminSide').classList.toggle('open');});}
+</script>
+</body>
+</html>

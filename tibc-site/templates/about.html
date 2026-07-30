@@ -1,0 +1,97 @@
+{% extends "base.html" %}
+{% block title %}Leadership &amp; Beliefs{% endblock %}
+{% block content %}
+<section class="page-head">
+  <div class="wrap">
+    <span class="kicker">About Us</span>
+    <h1>Leadership &amp; Beliefs</h1>
+    <p class="lead">Truth Baptist Church Ministries exists to glorify God by preaching
+      the Gospel, making disciples, and strengthening Independent Baptist churches
+      across Nigeria.</p>
+  </div>
+</section>
+
+<section id="leadership">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Our Leadership</h2>
+      <p>The pastors, missionaries and workers who serve this church family.</p>
+    </div>
+    {% if staff %}
+    <div class="staff-grid">
+      {% for p in staff %}
+      <article class="staff-card">
+        {% if p.photo %}
+        <div class="staff-photo" style="background-image:url('{{ url_for('static', filename='uploads/' ~ p.photo) }}')"></div>
+        {% else %}
+        <div class="staff-photo initials">{{ p.initials }}</div>
+        {% endif %}
+        <h3>{{ p.name }}</h3>
+        {% if p.role %}<span class="staff-role">{{ p.role }}</span>{% endif %}
+        {% if p.org %}<span class="staff-org">{{ p.org }}</span>{% endif %}
+        {% if p.bio %}<p>{{ p.bio }}</p>{% endif %}
+        <div class="staff-links">
+          {% if p.newsletter_url %}
+          <a href="{{ p.newsletter_url }}" target="_blank" rel="noopener" class="btn btn-outline btn-sm">
+            📬 Read Prayer Letters</a>
+          {% endif %}
+          {% if p.email %}<a href="mailto:{{ p.email }}" class="link-arrow">Email</a>{% endif %}
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+    {% else %}
+    <p class="empty">Leadership details will be added shortly.</p>
+    {% endif %}
+  </div>
+</section>
+
+<section class="connect" id="beliefs">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Purpose &amp; Beliefs</h2>
+      <p>What we hold to as an Independent Baptist church.</p>
+    </div>
+    <div class="beliefs-grid">
+      <div class="belief-card">
+        <h3>The Scriptures</h3>
+        <p>We believe the Bible is the inspired, preserved Word of God and our final
+           authority in all matters of faith and practice.</p>
+      </div>
+      <div class="belief-card">
+        <h3>Salvation</h3>
+        <p>We believe salvation is by grace alone, through faith alone, in the Lord
+           Jesus Christ alone — not by works, lest any man should boast.</p>
+      </div>
+      <div class="belief-card">
+        <h3>Preaching</h3>
+        <p>We believe in clear, Christ-centred preaching of the Word that both
+           instructs the mind and calls the heart to obedience.</p>
+      </div>
+      <div class="belief-card">
+        <h3>Baptism</h3>
+        <p>We practise believer's baptism by immersion as a public confession of
+           faith and obedience to the Lord's command.</p>
+      </div>
+      <div class="belief-card">
+        <h3>The Local Church</h3>
+        <p>We believe God works through the local church — independent, self-governing,
+           and committed to the Great Commission.</p>
+      </div>
+      <div class="belief-card">
+        <h3>Missions</h3>
+        <p>We believe every church is called to carry the Gospel to its own city and
+           to the ends of the earth, at home and abroad.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="visit">
+  <div class="wrap">
+    <h2>Come and worship with us.</h2>
+    <p>Sunday School at 9:00 AM, Morning Worship at 10:00 AM. We'd love to meet you.</p>
+    <a href="{{ url_for('contact') }}" class="btn btn-black">Plan your visit</a>
+  </div>
+</section>
+{% endblock %}

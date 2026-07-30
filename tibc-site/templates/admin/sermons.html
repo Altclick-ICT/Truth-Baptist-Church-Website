@@ -1,0 +1,38 @@
+{% extends "admin/layout.html" %}
+{% set active = 'sermons' %}
+{% block title %}Sermons{% endblock %}
+{% block heading %}Sermons{% endblock %}
+{% block content %}
+<div class="quick-actions"><a href="{{ url_for('admin_sermon_form') }}" class="btn btn-orange">+ Add sermon</a></div>
+<div class="glass-panel table-wrap">
+  {% if items %}
+  <table class="admin-table">
+    <thead><tr><th>Title</th><th>Preacher</th><th>Date</th><th>Media</th><th>Status</th><th></th></tr></thead>
+    <tbody>
+      {% for s in items %}
+      <tr>
+        <td><b>{{ s.title }}</b>{% if s.featured %} <span class="pill hot">featured</span>{% endif %}
+            {% if s.scripture %}<div class="muted">{{ s.scripture }}</div>{% endif %}</td>
+        <td>{{ s.preacher or '—' }}</td>
+        <td>{{ s.preached_on.strftime('%d %b %Y') }}</td>
+        <td>
+          {% if s.video_url %}<span class="pill">link</span>{% endif %}
+          {% if s.video_file %}<span class="pill">video</span>{% endif %}
+          {% if s.audio_file %}<span class="pill">audio</span>{% endif %}
+          {% if not s.video_url and not s.video_file and not s.audio_file %}<span class="muted">none</span>{% endif %}
+        </td>
+        <td>{% if s.published %}<span class="pill ok">live</span>{% else %}<span class="pill">draft</span>{% endif %}</td>
+        <td class="actions">
+          <a href="{{ url_for('admin_sermon_form', sermon_id=s.id) }}" class="mini">Edit</a>
+          <form method="POST" action="{{ url_for('admin_sermon_delete', sermon_id=s.id) }}"
+                onsubmit="return confirm('Delete this sermon and its files permanently?')">
+            <button class="mini danger" type="submit">Delete</button>
+          </form>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}<p class="muted">No sermons yet. Click "Add sermon" to post your first one.</p>{% endif %}
+</div>
+{% endblock %}

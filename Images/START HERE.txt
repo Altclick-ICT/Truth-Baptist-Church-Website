@@ -1,0 +1,54 @@
+TRUTH BAPTIST CHURCH MINISTRIES — WEBSITE
+==========================================
+
+WHAT'S IN THIS FOLDER
+---------------------
+preview/          Open "index.html" here to click through the finished site
+                  in your browser. No setup needed. Forms and the giving
+                  checkout won't work in the preview - they need the app running.
+
+tibc-site/        The actual website. This is what gets uploaded to your host.
+                  Read tibc-site/README.md for full setup and deployment steps.
+
+tibc-church-website-final.zip
+                  A zipped copy of tibc-site, handy for backup or for handing
+                  to whoever sets up your hosting.
+
+
+TO RUN IT ON YOUR OWN COMPUTER
+------------------------------
+Open Terminal, then:
+
+    cd "$HOME/Desktop/Truth Baptist Church Website/tibc-site"
+    python3 -m venv venv
+    source venv/bin/activate
+    pip install -r requirements.txt
+    cp .env.example .env          # then edit .env - see README section 3
+    python seed.py                # creates the database + your admin login
+    python app.py
+
+Then visit  http://127.0.0.1:5000        (the website)
+and         http://127.0.0.1:5000/admin/login   (staff area)
+
+
+BEFORE IT GOES LIVE
+-------------------
+1. .env       - set SECRET_KEY to a long random string
+2. .env       - set a strong ADMIN_PASSWORD, then change it after first login
+3. .env       - add your Yahoo App Password so the contact form emails you
+                (a normal password will not work)
+4. .env       - add Paystack keys to switch on online giving
+5. templates/giving.html - replace [Add your bank] with your bank details
+6. Admin panel - replace the "[Add Senior Pastor]" placeholder under Leadership
+
+Hosting recommendation and step-by-step deployment: tibc-site/README.md
+
+
+STILL TO ADD WHEN YOU HAVE IT
+-----------------------------
+- Photos for Prison Ministry, S.W.L.C. and S.M.I.T.E. (these three still show
+  icons - no suitable photo was publicly available on the Facebook page)
+- Dates for the annual conferences and camps
+- Dates for the sermon videos
+- Your church logo is saved at tibc-site/static/img/church-logo.jpg if you want
+  it used in place of the current "T" mark in the menu bar

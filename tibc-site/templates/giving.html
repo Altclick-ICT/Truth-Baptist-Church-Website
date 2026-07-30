@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+{% block title %}Giving{% endblock %}
+{% set giving_live = paystack_public_key and 'xxxx' not in paystack_public_key|lower %}
+{% block content %}
+<section class="page-head">
+  <div class="wrap">
+    <span class="kicker">Generosity</span>
+    <h1>Give Cheerfully</h1>
+    <p>"Every man according as he purposeth in his heart, so let him give; not grudgingly, or of necessity: for God loveth a cheerful giver." — 2 Corinthians 9:7</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap give-grid">
+    <form method="POST" action="{{ url_for('giving_start') }}" class="glass-panel">
+      <h3 class="panel-title">Give Online</h3>
+      <p style="color:var(--grey);font-size:.9rem;margin-bottom:20px">
+        Secure card &amp; bank transfer payments powered by Paystack.
+      </p>
+      <div class="field"><label for="g-name">Your Name</label><input id="g-name" type="text" name="name"></div>
+      <div class="field"><label for="g-email">Email (for your receipt) *</label><input id="g-email" type="email" name="email" required></div>
+      <div class="field">
+        <label for="g-fund">Give toward</label>
+        <select name="fund" id="g-fund">
+          <option>General Offering</option>
+          <option>Tithe</option>
+          <option>Missions</option>
+          <option>Building Fund</option>
+          <option>Providence Baptist Seminary</option>
+          <option>Prison Ministry</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="g-amount">Amount (₦) *</label>
+        <input id="g-amount" type="number" name="amount" min="100" step="50" placeholder="5000" required>
+      </div>
+      <div class="amount-chips">
+        <button type="button" class="chip" data-amt="1000">₦1,000</button>
+        <button type="button" class="chip" data-amt="5000">₦5,000</button>
+        <button type="button" class="chip" data-amt="10000">₦10,000</button>
+        <button type="button" class="chip" data-amt="25000">₦25,000</button>
+      </div>
+      {% if giving_live %}
+      <button type="submit" class="btn btn-orange" style="width:100%;margin-top:8px">Continue to payment</button>
+      {% else %}
+      <button type="button" class="btn btn-outline" style="width:100%;margin-top:8px" disabled>Online giving coming soon</button>
+      <p class="hint" style="text-align:center">Add your Paystack keys to <code>.env</code> to switch this on. Bank transfer works in the meantime.</p>
+      {% endif %}
+      <p class="secure-note">🔒 You'll be redirected to Paystack's secure checkout. We never see or store your card details.</p>
+    </form>
+
+    <div class="glass-panel">
+      <h3 class="panel-title">Bank Transfer</h3>
+      <div class="give-row"><span>Account Name</span><b>Truth Baptist Church</b></div>
+      <div class="give-row"><span>Bank</span><b>[Add your bank]</b></div>
+      <div class="give-row"><span>Account Number</span><b>[Add account number]</b></div>
+      <div class="give-row"><span>In Person</span><b>Offering at any service</b></div>
+      <p style="color:var(--grey);font-size:.88rem;margin-top:20px">
+        Your giving supports the local work in Abuja, our 24 weekly Bible clubs,
+        Providence Baptist Seminary, the prison ministry across 16 states, and
+        missions at home and abroad.
+      </p>
+    </div>
+  </div>
+</section>
+
+{% block scripts %}
+<script>
+document.querySelectorAll('.chip').forEach(function(c){
+  c.addEventListener('click',function(){
+    document.getElementById('g-amount').value=this.dataset.amt;
+    document.querySelectorAll('.chip').forEach(function(x){x.classList.remove('on');});
+    this.classList.add('on');
+  });
+});
+</script>
+{% endblock %}
+{% endblock %}

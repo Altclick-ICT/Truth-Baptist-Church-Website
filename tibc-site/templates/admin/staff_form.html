@@ -1,0 +1,51 @@
+{% extends "admin/layout.html" %}
+{% set active = 'staff' %}
+{% block title %}{{ 'Edit' if person and person.id else 'New' }} Person{% endblock %}
+{% block heading %}{{ 'Edit person' if person and person.id else 'Add a person' }}{% endblock %}
+{% block content %}
+<form method="POST" enctype="multipart/form-data" class="glass-panel form-wide">
+  <div class="field-row">
+    <div class="field"><label for="name">Full name *</label>
+      <input id="name" name="name" required value="{{ person.name if person else '' }}"></div>
+    <div class="field"><label for="role">Role / title</label>
+      <input id="role" name="role" value="{{ person.role if person else '' }}"
+             placeholder="e.g. Senior Pastor"></div>
+  </div>
+
+  <div class="field"><label for="bio">Short bio (optional)</label>
+    <textarea id="bio" name="bio" rows="4">{{ person.bio if person else '' }}</textarea></div>
+
+  <div class="field-row">
+    <div class="field"><label for="org">Organisation (optional)</label>
+      <input id="org" name="org" value="{{ person.org if person else '' }}"
+             placeholder="e.g. FBMI Missionary"></div>
+    <div class="field"><label for="sort_order">Display order</label>
+      <input id="sort_order" type="number" name="sort_order" value="{{ person.sort_order if person else 0 }}"></div>
+  </div>
+
+  <div class="field"><label for="newsletter_url">Prayer letter / newsletter link</label>
+    <input id="newsletter_url" name="newsletter_url" value="{{ person.newsletter_url if person else '' }}"
+           placeholder="https://fbmi.org/category/prayer-letters/...">
+    <small class="hint">Shows a "Read Prayer Letters" button on their profile so supporters can follow them.</small></div>
+
+  <div class="field-row">
+    <div class="field"><label for="email">Email (optional)</label>
+      <input id="email" type="email" name="email" value="{{ person.email if person else '' }}"></div>
+    <div class="field"><label for="profile_url">Profile link (optional)</label>
+      <input id="profile_url" name="profile_url" value="{{ person.profile_url if person else '' }}"></div>
+  </div>
+
+  <div class="field"><label for="photo">Photo</label>
+    <input id="photo" type="file" name="photo" accept="image/*">
+    <small class="hint">Landscape photos work best (roughly 4:3) — couple and family photos fit properly. Without one, their initials are shown.</small>
+    {% if person and person.photo %}<small class="hint">Current: {{ person.photo }}</small>{% endif %}</div>
+
+  <label class="check"><input type="checkbox" name="published" value="1"
+    {{ 'checked' if not person or person.published }}> Show on the website</label>
+
+  <div class="form-actions">
+    <button type="submit" class="btn btn-orange">Save</button>
+    <a href="{{ url_for('admin_staff') }}" class="btn btn-outline">Cancel</a>
+  </div>
+</form>
+{% endblock %}
