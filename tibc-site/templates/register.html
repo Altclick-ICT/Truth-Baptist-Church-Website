@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Register{% endblock %}
+{% block description %}Register your church for the Soul-Winning &amp; Leadership Conference or S.M.I.T.E. Youth Camp at Truth Baptist Church, Abuja.{% endblock %}
+
+{% block content %}
+<section class="page-head">
+  <div class="wrap">
+    <span class="kicker">Conferences &amp; Camps</span>
+    <h1>Register Your Church</h1>
+    <p class="lead">Pastors: let us know how many are coming from your church so we can
+      prepare materials, seating and catering. You can settle the fee online or at the venue.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    {% if events %}
+    <div class="reg-grid">
+      {% for e in events %}
+      <article class="reg-card">
+        <span class="reg-when">{{ e.month_name or 'Dates to be announced' }}</span>
+        <h2>{{ e.title }}</h2>
+        {% if e.description %}<p>{{ e.description }}</p>{% endif %}
+        <div class="reg-meta">
+          <div><b>{{ e.fee_display }}</b><span>Fee</span></div>
+          <div><b>{{ e.when }}</b><span>When</span></div>
+          {% if e.location %}<div><b>{{ e.location }}</b><span>Venue</span></div>{% endif %}
+        </div>
+        <a href="{{ url_for('register_event', event_id=e.id) }}" class="btn btn-orange">
+          Register for this</a>
+      </article>
+      {% endfor %}
+    </div>
+    {% else %}
+    <p class="empty">Registration isn't open at the moment. Please
+      <a href="{{ url_for('contact') }}" class="link-arrow">get in touch</a>
+      and we'll let you know when dates are confirmed.</p>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

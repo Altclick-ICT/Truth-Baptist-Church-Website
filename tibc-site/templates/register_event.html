@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+{% block title %}Register — {{ event.title }}{% endblock %}
+
+{% block content %}
+<section class="page-head">
+  <div class="wrap">
+    <a href="{{ url_for('register') }}" class="link-arrow" style="color:#fff">← All events</a>
+    <h1 style="margin-top:14px">{{ event.title }}</h1>
+    <p class="lead">{{ event.when }}{% if event.location %} · {{ event.location }}{% endif %}</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap reg-form-grid">
+    <form method="POST" class="glass-panel">
+      <h3 class="panel-title">Church Details</h3>
+
+      <div style="position:absolute;left:-9999px" aria-hidden="true">
+        <label>Leave blank<input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+      </div>
+
+      <div class="field"><label for="church_name">Church name *</label>
+        <input id="church_name" name="church_name" required value="{{ form.church_name or '' }}"></div>
+
+      <div class="field-row">
+        <div class="field"><label for="pastor_name">Pastor / leader *</label>
+          <input id="pastor_name" name="pastor_name" required value="{{ form.pastor_name or '' }}"></div>
+        <div class="field"><label for="city">Town / State</label>
+          <input id="city" name="city" value="{{ form.city or '' }}" placeholder="e.g. Jos, Plateau"></div>
+      </div>
+
+      <div class="field-row">
+        <div class="field"><label for="phone">Phone *</label>
+          <input id="phone" name="phone" required value="{{ form.phone or '' }}"
+                 placeholder="0805 000 0000"></div>
+        <div class="field"><label for="email">Email <span class="opt">for your confirmation</span></label>
+          <input id="email" type="email" name="email" value="{{ form.email or '' }}"></div>
+      </div>
+
+      <div class="field"><label for="attendees">How many are attending? *</label>
+        <input id="attendees" type="number" name="attendees" min="1" max="500" required
+               value="{{ form.attendees or '' }}"
+               oninput="tibcTotal()" data-fee="{{ event.fee_per_person or 0 }}">
+        {% if event.fee_per_person %}
+        <small class="hint">Estimated total: <b id="regTotal">—</b></small>
+        {% endif %}
+      </div>
+
+      <div class="field"><label for="notes">Anything we should know?</label>
+        <textarea id="notes" name="notes" rows="3"
+          placeholder="Arrival time, accommodation needs, ages of those attending…">{{ form.notes or '' }}</textarea></div>
+
+      <button type="submit" class="btn btn-orange" style="width:100%">Register</button>
+      <p class="form-note">No payment needed now — you can pay online afterwards or at the venue.</p>
+    </form>
+
+    <aside>
+      <div class="glass-panel">
+        <h3 class="panel-title">At a glance</h3>
+        <div class="give-row"><span>Event</span><b>{{ event.title }}</b></div>
+        <div class="give-row"><span>When</span><b>{{ event.when }}</b></div>
+        {% if event.location %}<div class="give-row"><span>Venue</span><b>{{ event.location }}</b></div>{% endif %}
+        <div class="give-row"><span>Fee</span><b>{{ event.fee_display }}</b></div>
+      </div>
+      {% if event.registration_note %}
+      <div class="glass-panel" style="margin-top:20px">
+        <h3 class="panel-title">Please note</h3>
+        <p style="color:var(--grey);font-size:.93rem">{{ event.registration_note }}</p>
+      </div>
+      {% endif %}
+      <div class="glass-panel" style="margin-top:20px">
+        <h3 class="panel-title">Questions?</h3>
+        <p style="color:var(--grey);font-size:.93rem;margin-bottom:12px">
+          Call or message us and we'll help.</p>
+        <a href="tel:{{ church.phone_intl }}" class="link-arrow">{{ church.phone }}</a>
+      </div>
+    </aside>
+  </div>
+</section>
+
+{% block scripts %}
+<script>
+function tibcTotal(){
+  var i=document.getElementById('attendees'), o=document.getElementById('regTotal');
+  if(!i||!o) return;
+  var fee=parseInt(i.dataset.fee||'0',10), n=parseInt(i.value||'0',10);
+  o.textContent = (n>0&&fee>0) ? '₦'+(fee*n).toLocaleString() : '—';
+}
+tibcTotal();
+</script>
+{% endblock %}
+{% endblock %}

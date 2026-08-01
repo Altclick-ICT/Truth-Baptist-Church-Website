@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% block title %}Registration Confirmed{% endblock %}
+
+{% block content %}
+<section class="page-head">
+  <div class="wrap">
+    <span class="kicker">Registration received</span>
+    <h1>Thank you, {{ reg.church_name }}</h1>
+    <p class="lead">We've reserved {{ reg.attendees }}
+      place{{ '' if reg.attendees == 1 else 's' }} for {{ event.title }}.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <div class="glass-panel">
+      <h3 class="panel-title">Your registration</h3>
+      <div class="give-row"><span>Reference</span><b class="mono">{{ reg.reference }}</b></div>
+      <div class="give-row"><span>Event</span><b>{{ event.title }}</b></div>
+      <div class="give-row"><span>When</span><b>{{ event.when }}</b></div>
+      <div class="give-row"><span>Church</span><b>{{ reg.church_name }}</b></div>
+      <div class="give-row"><span>Pastor / leader</span><b>{{ reg.pastor_name }}</b></div>
+      <div class="give-row"><span>Attending</span><b>{{ reg.attendees }}</b></div>
+      {% if reg.fee_per_person %}
+      <div class="give-row"><span>Fee</span><b>₦{{ '{:,}'.format(reg.fee_per_person) }} per person</b></div>
+      <div class="give-row"><span>Total</span><b>₦{{ '{:,}'.format(reg.total_naira) }}</b></div>
+      {% if reg.amount_paid_kobo %}
+      <div class="give-row"><span>Paid</span><b>₦{{ '{:,.0f}'.format(reg.paid_naira) }}</b></div>
+      <div class="give-row"><span>Balance</span><b>₦{{ '{:,.0f}'.format(reg.balance_naira) }}</b></div>
+      {% endif %}
+      {% endif %}
+      <div class="give-row"><span>Status</span>
+        <b><span class="pill {{ 'ok' if reg.status == 'paid' else ('hot' if reg.status == 'unpaid' else '') }}">
+          {{ reg.status }}</span></b></div>
+    </div>
+
+    {% if reg.balance_naira > 0 %}
+    <div class="glass-panel" style="margin-top:22px">
+      <h3 class="panel-title">Payment</h3>
+      <p style="color:var(--grey);font-size:.95rem;margin-bottom:18px">
+        You can settle the ₦{{ '{:,.0f}'.format(reg.balance_naira) }} online now, or pay
+        when you arrive. Either way your places are held.
+      </p>
+      <form method="POST" action="{{ url_for('register_pay', reference=reg.reference) }}">
+        <button type="submit" class="btn btn-orange">Pay ₦{{ '{:,.0f}'.format(reg.balance_naira) }} online</button>
+      </form>
+      <p class="secure-note">🔒 Secure payment via Paystack. We never see your card details.</p>
+    </div>
+    {% elif reg.status == 'paid' %}
+    <div class="glass-panel" style="margin-top:22px">
+      <h3 class="panel-title">Payment</h3>
+      <p style="color:var(--grey);font-size:.95rem">Paid in full — nothing further to do.
+        Please bring your reference with you.</p>
+    </div>
+    {% endif %}
+
+    <div class="glass-panel" style="margin-top:22px">
+      <h3 class="panel-title">What happens next</h3>
+      <p style="color:var(--grey);font-size:.95rem">
+        Keep your reference <b class="mono">{{ reg.reference }}</b> — quote it if you contact us.
+        {% if reg.email %}A copy has been sent to {{ reg.email }}.{% endif %}
+        We'll be in touch nearer the time with the final schedule.
+      </p>
+      <div style="margin-top:18px;display:flex;gap:11px;flex-wrap:wrap">
+        <a href="{{ url_for('register') }}" class="btn btn-outline">Register another church</a>
+        <a href="{{ url_for('contact') }}" class="btn btn-outline">Contact us</a>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

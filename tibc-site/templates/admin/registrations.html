@@ -1,0 +1,80 @@
+{% extends "admin/layout.html" %}
+{% set active = 'registrations' %}
+{% block title %}Registrations{% endblock %}
+{% block heading %}Registrations{% endblock %}
+{% block content %}
+
+<div class="stat-grid">
+  <div class="stat"><b>{{ totals.groups }}</b><span>Churches registered</span></div>
+  <div class="stat"><b>{{ totals.people }}</b><span>People attending</span></div>
+  <div class="stat"><b>₦{{ '{:,}'.format(totals.due) }}</b><span>Fees due</span></div>
+  <div class="stat"><b>₦{{ '{:,.0f}'.format(totals.paid) }}</b><span>Received</span></div>
+</div>
+
+<div class="quick-actions">
+  <a href="{{ url_for('admin_registrations') }}"
+     class="btn {{ 'btn-orange' if not event_id else 'btn-outline' }}">All events</a>
+  {% for e in events %}
+  <a href="{{ url_for('admin_registrations', event=e.id) }}"
+     class="btn {{ 'btn-orange' if event_id == e.id else 'btn-outline' }}">{{ e.short_title if e.short_title is defined else e.title }}</a>
+  {% endfor %}
+  <a href="{{ url_for('admin_registrations_csv', event=event_id) }}" class="btn btn-black">⤓ Download CSV</a>
+</div>
+
+<div class="glass-panel table-wrap">
+  {% if items %}
+  <table class="admin-table">
+    <thead><tr>
+      <th>Church</th><th>Contact</th><th>Event</th><th>No.</th>
+      <th>Total</th><th>Status</th><th>Record payment</th><th></th>
+    </tr></thead>
+    <tbody>
+      {% for r in items %}
+      <tr>
+        <td><b>{{ r.church_name }}</b>
+          <div class="muted">{{ r.pastor_name }}{% if r.city %} · {{ r.city }}{% endif %}</div>
+          <div class="muted mono">{{ r.reference }}</div></td>
+        <td><a href="tel:{{ r.phone }}">{{ r.phone }}</a>
+          {% if r.email %}<div class="muted"><a href="mailto:{{ r.email }}">{{ r.email }}</a></div>{% endif %}</td>
+        <td>{{ r.event.title if r.event else '—' }}</td>
+        <td><b>{{ r.attendees }}</b></td>
+        <td>{% if r.total_naira %}₦{{ '{:,}'.format(r.total_naira) }}
+              {% if r.paid_naira %}<div class="muted">paid ₦{{ '{:,.0f}'.format(r.paid_naira) }}</div>{% endif %}
+            {% else %}<span class="muted">free</span>{% endif %}</td>
+        <td>
+          {% if r.status == 'paid' %}<span class="pill ok">paid</span>
+          {% elif r.status == 'part-paid' %}<span class="pill warn">part-paid</span>
+          {% elif r.status == 'free' %}<span class="pill">free</span>
+          {% else %}<span class="pill hot">unpaid</span>{% endif %}
+          {% if r.payment_method %}<div class="muted">{{ r.payment_method }}</div>{% endif %}
+        </td>
+        <td>
+          {% if r.balance_naira > 0 %}
+          <form method="POST" action="{{ url_for('admin_registration_pay', reg_id=r.id) }}"
+                style="display:flex;gap:6px;align-items:center">
+            <input type="number" name="amount" step="any" min="0"
+                   placeholder="{{ '{:.0f}'.format(r.balance_naira) }}"
+                   style="width:92px;padding:6px 8px;font-size:.8rem">
+            <select name="method" style="width:auto;padding:6px;font-size:.8rem">
+              <option value="venue">At venue</option>
+              <option value="transfer">Transfer</option>
+            </select>
+            <button class="mini" type="submit">Record</button>
+          </form>
+          {% else %}<span class="muted">—</span>{% endif %}
+        </td>
+        <td class="actions">
+          <form method="POST" action="{{ url_for('admin_registration_delete', reg_id=r.id) }}"
+                onsubmit="return confirm('Remove this registration?')">
+            <button class="mini danger" type="submit">Delete</button>
+          </form>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p class="muted">No registrations yet. They appear here as churches sign up.</p>
+  {% endif %}
+</div>
+{% endblock %}
