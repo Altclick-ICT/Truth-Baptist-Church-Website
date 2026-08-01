@@ -370,7 +370,12 @@ STAFF = [
     dict(name='Justin & Grace Nenge',
          role='Associate Pastor',
          org='',
-         bio="Edit this entry in the admin panel to update Pastor Justin and Grace Nenge's bio.",
+         bio='Pastor Justin serves alongside Missionary Mark Holmes in the work at '
+             'Truth Baptist Church, preaching and teaching regularly in the life of '
+             'the church. He has shared the platform at our annual Soul-Winning & '
+             'Leadership Conference with visiting preachers from Nigeria and abroad, '
+             'and he and Grace travel with the ministry team as the work extends to '
+             'churches across the country.',
          photo='staff/justin-grace-nenge.jpg',
          newsletter_url=''),
 ]
