@@ -1,0 +1,27 @@
+[Unit]
+Description=Truth Baptist Church website (Flask/gunicorn)
+After=network.target
+
+[Service]
+Type=notify
+User=tibc
+Group=www-data
+WorkingDirectory=/var/www/tibc/tibc-site
+Environment="PATH=/var/www/tibc/tibc-site/venv/bin"
+ExecStart=/var/www/tibc/tibc-site/venv/bin/gunicorn \
+          --workers 3 --bind unix:/run/tibc/tibc.sock \
+          --access-logfile /var/log/tibc/access.log \
+          --error-logfile /var/log/tibc/error.log \
+          wsgi:application
+ExecReload=/bin/kill -s HUP $MAINPID
+RuntimeDirectory=tibc
+Restart=always
+RestartSec=5
+
+# basic hardening
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+
+[Install]
+WantedBy=multi-user.target

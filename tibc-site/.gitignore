@@ -1,12 +1,17 @@
+# secrets and local state
 .env
+instance/
+*.db
+
+# python
 *.pyc
 __pycache__/
 venv/
 .venv/
-instance/
-*.db
-static/uploads/*
-!static/uploads/.gitkeep
-!static/uploads/staff/
-static/uploads/staff/*
-!static/uploads/staff/justin-grace-nenge.jpg
+
+# Uploaded media IS part of the site and must deploy with it.
+# Only ignore stray files, not the images themselves.
+.DS_Store
+
+# leftover test artefact
+static/uploads/ministries/_layout-test.jpg

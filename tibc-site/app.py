@@ -8,6 +8,7 @@ from flask import (Flask, render_template, request, redirect, url_for, flash,
                    abort, jsonify)
 from flask_login import (LoginManager, login_user, logout_user, login_required,
                          current_user)
+from werkzeug.middleware.proxy_fix import ProxyFix
 
 from config import Config
 from models import (db, User, Sermon, Event, Ministry, MinistryItem,
@@ -25,6 +26,10 @@ def create_app(config_class=Config):
 
     os.makedirs(app.instance_path, exist_ok=True)
     os.makedirs(app.config['UPLOAD_FOLDER'], exist_ok=True)
+
+    # running behind nginx: honour X-Forwarded-* so redirects and url_for()
+    # produce correct https:// links
+    app.wsgi_app = ProxyFix(app.wsgi_app, x_for=1, x_proto=1, x_host=1)
 
     db.init_app(app)
     login_manager.init_app(app)
