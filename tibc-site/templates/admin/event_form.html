@@ -66,6 +66,23 @@
     <input id="image" type="file" name="image" accept="image/*">
     {% if event and event.image %}<small class="hint">Current: {{ event.image }}</small>{% endif %}</div>
 
+  <hr class="rule">
+  <h3 class="panel-title">Registration</h3>
+
+  <label class="check"><input type="checkbox" name="registration_open" value="1"
+    {{ 'checked' if event and event.registration_open }}> Let churches register for this event online</label>
+
+  <div class="field"><label for="fee_per_person">Fee per person (₦)</label>
+    <input id="fee_per_person" type="number" name="fee_per_person" min="0" step="50"
+           value="{{ event.fee_per_person if event and event.fee_per_person else 0 }}">
+    <small class="hint">Leave at 0 for a free event. Groups are billed this amount
+      multiplied by the number attending, and can pay online or at the venue.</small></div>
+
+  <div class="field"><label for="registration_note">Note shown on the registration form</label>
+    <textarea id="registration_note" name="registration_note" rows="3"
+      placeholder="e.g. Camp begins Monday 9:00 AM — campers should arrive for the Sunday evening service.">{{ event.registration_note if event else '' }}</textarea></div>
+
+  <hr class="rule">
   <label class="check"><input type="checkbox" name="published" value="1"
     {{ 'checked' if not event or event.published }}> Publish on the website</label>
 

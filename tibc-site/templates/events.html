@@ -87,11 +87,13 @@
         confirmed nearer the time.</p>
     </div>
     <div class="event-list">{% for e in annual %}{{ schedule_row(e) }}{% endfor %}</div>
-    <p class="muted section-cta" style="max-width:64ch">
-      Pastors: to bring your church to a conference, or send young people to
-      S.M.I.T.E., <a href="{{ url_for('contact') }}" class="link-arrow">get in touch</a>
-      and we will confirm this year's dates and fees.
-    </p>
+    <div class="section-cta">
+      <p class="muted" style="max-width:64ch;margin-bottom:16px">
+        Pastors: register your church so we can prepare materials, seating and
+        catering. You can settle the fee online or at the venue.
+      </p>
+      <a href="{{ url_for('register') }}" class="btn btn-orange">Register your church</a>
+    </div>
   </div>
 </section>
 {% endif %}

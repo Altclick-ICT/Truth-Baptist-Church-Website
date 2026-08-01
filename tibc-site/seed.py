@@ -396,6 +396,9 @@ def migrate_sqlite(app):
 
     wanted = {
         'events': [
+            ('registration_open', 'BOOLEAN DEFAULT 0'),
+            ('fee_per_person', 'INTEGER DEFAULT 0'),
+            ('registration_note', 'TEXT'),
             ('kind', "VARCHAR(20) DEFAULT 'once'"),
             ('weekday', 'INTEGER'),
             ('typical_month', 'INTEGER'),

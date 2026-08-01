@@ -12,7 +12,7 @@ from werkzeug.middleware.proxy_fix import ProxyFix
 
 from config import Config
 from models import (db, User, Sermon, Event, Ministry, MinistryItem,
-                    StaffMember, Message, Donation)
+                    StaffMember, Message, Donation, Registration)
 from utils import save_upload, delete_upload, send_email, naira
 
 login_manager = LoginManager()
@@ -198,6 +198,136 @@ def register_public_routes(app):
 
         return render_template('contact.html')
 
+    # ---- REGISTRATION -----------------------------------------------------
+    def _open_events():
+        return sorted(
+            [e for e in Event.query.filter_by(published=True, registration_open=True).all()],
+            key=lambda e: (e.typical_month or 13, e.title))
+
+    @app.route('/register')
+    def register():
+        return render_template('register.html', events=_open_events())
+
+    @app.route('/register/<int:event_id>', methods=['GET', 'POST'])
+    def register_event(event_id):
+        event = db.session.get(Event, event_id)
+        if event is None or not event.published or not event.registration_open:
+            abort(404)
+
+        if request.method == 'POST':
+            if request.form.get('website'):          # spam trap
+                return redirect(url_for('register'))
+
+            church = request.form.get('church_name', '').strip()
+            pastor = request.form.get('pastor_name', '').strip()
+            phone = request.form.get('phone', '').strip()
+            email = request.form.get('email', '').strip()
+            city = request.form.get('city', '').strip()
+            notes = request.form.get('notes', '').strip()
+            try:
+                attendees = int(request.form.get('attendees', 0))
+            except ValueError:
+                attendees = 0
+
+            if not church or not pastor or not phone:
+                flash('Please give the church name, pastor and a phone number.', 'error')
+                return render_template('register_event.html', event=event,
+                                       form=request.form)
+            if attendees < 1 or attendees > 500:
+                flash('Please enter how many are attending (1 or more).', 'error')
+                return render_template('register_event.html', event=event,
+                                       form=request.form)
+
+            reg = Registration(
+                reference='REG-' + uuid.uuid4().hex[:10].upper(),
+                event_id=event.id, church_name=church, pastor_name=pastor,
+                phone=phone, email=email, city=city, attendees=attendees,
+                notes=notes, fee_per_person=event.fee_per_person or 0)
+            db.session.add(reg)
+            db.session.commit()
+
+            if email:
+                send_email(
+                    subject=f'[Registration] {event.title} — {church} ({attendees})',
+                    body=(f'Church: {church}\nPastor: {pastor}\nPhone: {phone}\n'
+                          f'Email: {email}\nCity: {city}\nAttending: {attendees}\n'
+                          f'Fee: {reg.total_naira:,} naira\nRef: {reg.reference}\n\n'
+                          f'{notes}\n'),
+                    reply_to=email)
+
+            return redirect(url_for('register_done', reference=reg.reference))
+
+        return render_template('register_event.html', event=event, form={})
+
+    @app.route('/register/confirmation/<reference>')
+    def register_done(reference):
+        reg = Registration.query.filter_by(reference=reference).first() or abort(404)
+        return render_template('register_done.html', reg=reg, event=reg.event)
+
+    @app.route('/register/<reference>/pay', methods=['POST'])
+    def register_pay(reference):
+        """Optional: send the group to Paystack to settle the fee online."""
+        reg = Registration.query.filter_by(reference=reference).first() or abort(404)
+        secret = app.config['PAYSTACK_SECRET_KEY']
+
+        if not secret or 'xxxx' in secret.lower():
+            flash('Online payment is not switched on yet. Your place is reserved — '
+                  'you can pay at the venue.', 'error')
+            return redirect(url_for('register_done', reference=reference))
+        if reg.balance_naira <= 0:
+            flash('This registration is already paid in full.', 'success')
+            return redirect(url_for('register_done', reference=reference))
+
+        email = (reg.email or '').strip() or app.config['CHURCH']['email']
+        try:
+            resp = requests.post(
+                'https://api.paystack.co/transaction/initialize',
+                headers={'Authorization': f'Bearer {secret}',
+                         'Content-Type': 'application/json'},
+                json={'email': email,
+                      'amount': int(round(reg.balance_naira * 100)),
+                      'reference': reg.reference + '-' + uuid.uuid4().hex[:6].upper(),
+                      'callback_url': app.config['SITE_URL'].rstrip('/') +
+                                      url_for('register_paid', reference=reg.reference),
+                      'metadata': {'registration': reg.reference,
+                                   'church': reg.church_name,
+                                   'event': reg.event.title}},
+                timeout=25)
+            data = resp.json()
+        except Exception as exc:                       # noqa: BLE001
+            app.logger.error('Paystack init failed: %s', exc)
+            flash('We could not reach the payment provider. Please try again, '
+                  'or pay at the venue.', 'error')
+            return redirect(url_for('register_done', reference=reference))
+
+        if data.get('status') and data.get('data', {}).get('authorization_url'):
+            return redirect(data['data']['authorization_url'])
+        flash(data.get('message', 'Payment could not be started.'), 'error')
+        return redirect(url_for('register_done', reference=reference))
+
+    @app.route('/register/<reference>/paid')
+    def register_paid(reference):
+        reg = Registration.query.filter_by(reference=reference).first() or abort(404)
+        ref = request.args.get('reference', '')
+        secret = app.config['PAYSTACK_SECRET_KEY']
+        try:
+            resp = requests.get(f'https://api.paystack.co/transaction/verify/{ref}',
+                                headers={'Authorization': f'Bearer {secret}'}, timeout=25)
+            data = resp.json()
+            if data.get('status') and data['data'].get('status') == 'success':
+                reg.amount_paid_kobo = (reg.amount_paid_kobo or 0) + int(data['data']['amount'])
+                reg.payment_ref = ref
+                reg.paid_at = datetime.utcnow()
+                reg.payment_method = 'paystack'
+                db.session.commit()
+                flash('Payment received — thank you. Your place is confirmed.', 'success')
+            else:
+                flash('We could not confirm that payment. Please contact us.', 'error')
+        except Exception as exc:                       # noqa: BLE001
+            app.logger.error('Paystack verify failed: %s', exc)
+            flash('We could not confirm that payment. Please contact us.', 'error')
+        return redirect(url_for('register_done', reference=reference))
+
     # ---- GIVING (Paystack) ------------------------------------------------
     @app.route('/giving')
     def giving():
@@ -334,6 +464,7 @@ def register_admin_routes(app):
                 db.or_(Event.starts_on >= date.today(),
                        Event.kind != 'once')).count(),
             'unread': Message.query.filter_by(is_read=False).count(),
+            'registered': sum(r.attendees or 0 for r in Registration.query.all()),
             'given_30d': total,
         }
         recent_messages = (Message.query.order_by(Message.created_at.desc())
@@ -446,6 +577,12 @@ def register_admin_routes(app):
             event.start_time = request.form.get('start_time', '').strip()
             event.location = request.form.get('location', '').strip()
             event.kind = request.form.get('kind', 'once')
+            event.registration_open = bool(request.form.get('registration_open'))
+            event.registration_note = request.form.get('registration_note', '').strip()
+            try:
+                event.fee_per_person = max(0, int(request.form.get('fee_per_person') or 0))
+            except ValueError:
+                event.fee_per_person = 0
             event.date_note = request.form.get('date_note', '').strip()
             event.published = bool(request.form.get('published'))
 
@@ -709,6 +846,84 @@ def register_admin_routes(app):
         db.session.commit()
         flash('Staff member deleted.', 'success')
         return redirect(url_for('admin_staff'))
+
+    # ---- REGISTRATIONS ----------------------------------------------------
+    @app.route('/admin/registrations')
+    @login_required
+    def admin_registrations():
+        event_id = request.args.get('event', type=int)
+        q = Registration.query
+        if event_id:
+            q = q.filter_by(event_id=event_id)
+        items = q.order_by(Registration.created_at.desc()).all()
+        events = [e for e in Event.query.all() if e.registrations]
+        totals = {
+            'groups': len(items),
+            'people': sum(r.attendees or 0 for r in items),
+            'due': sum(r.total_naira for r in items),
+            'paid': sum(r.paid_naira for r in items),
+        }
+        return render_template('admin/registrations.html', items=items,
+                               events=events, totals=totals, event_id=event_id)
+
+    @app.route('/admin/registrations/<int:reg_id>/pay', methods=['POST'])
+    @login_required
+    def admin_registration_pay(reg_id):
+        """Record a payment taken at the venue or by bank transfer."""
+        reg = db.session.get(Registration, reg_id) or abort(404)
+        raw = request.form.get('amount', '').strip()
+        method = request.form.get('method', 'venue')
+        try:
+            amount = float(raw) if raw else reg.balance_naira
+        except ValueError:
+            flash('That amount was not a number.', 'error')
+            return redirect(url_for('admin_registrations'))
+        if amount <= 0:
+            flash('Enter an amount greater than zero.', 'error')
+            return redirect(url_for('admin_registrations'))
+
+        reg.amount_paid_kobo = (reg.amount_paid_kobo or 0) + int(round(amount * 100))
+        reg.paid_at = datetime.utcnow()
+        reg.payment_method = method
+        db.session.commit()
+        flash(f'Recorded {naira(int(round(amount * 100)))} for {reg.church_name}.', 'success')
+        return redirect(url_for('admin_registrations'))
+
+    @app.route('/admin/registrations/<int:reg_id>/delete', methods=['POST'])
+    @login_required
+    def admin_registration_delete(reg_id):
+        reg = db.session.get(Registration, reg_id) or abort(404)
+        db.session.delete(reg)
+        db.session.commit()
+        flash('Registration removed.', 'success')
+        return redirect(url_for('admin_registrations'))
+
+    @app.route('/admin/registrations.csv')
+    @login_required
+    def admin_registrations_csv():
+        """Download the door list as a spreadsheet."""
+        import csv, io
+        event_id = request.args.get('event', type=int)
+        q = Registration.query
+        if event_id:
+            q = q.filter_by(event_id=event_id)
+        rows = q.order_by(Registration.church_name.asc()).all()
+
+        buf = io.StringIO()
+        w = csv.writer(buf)
+        w.writerow(['Reference', 'Event', 'Church', 'Pastor', 'Phone', 'Email',
+                    'Town/State', 'Attending', 'Fee each', 'Total', 'Paid',
+                    'Balance', 'Status', 'Registered'])
+        for r in rows:
+            w.writerow([r.reference, r.event.title if r.event else '', r.church_name,
+                        r.pastor_name, r.phone, r.email, r.city, r.attendees,
+                        r.fee_per_person, r.total_naira, f'{r.paid_naira:.0f}',
+                        f'{r.balance_naira:.0f}', r.status,
+                        r.created_at.strftime('%Y-%m-%d %H:%M')])
+        from flask import Response
+        return Response(buf.getvalue(), mimetype='text/csv',
+                        headers={'Content-Disposition':
+                                 'attachment; filename=registrations.csv'})
 
     # ---- PASSWORD ---------------------------------------------------------
     @app.route('/admin/password', methods=['GET', 'POST'])

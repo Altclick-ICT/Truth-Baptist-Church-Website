@@ -95,6 +95,18 @@ class Event(db.Model):
     published = db.Column(db.Boolean, default=True, index=True)
     created_at = db.Column(db.DateTime, default=datetime.utcnow)
 
+    # ---- registration ----
+    registration_open = db.Column(db.Boolean, default=False, index=True)
+    fee_per_person = db.Column(db.Integer, default=0)      # naira, 0 = free
+    registration_note = db.Column(db.Text, default='')
+
+    registrations = db.relationship('Registration', backref='event',
+                                    cascade='all, delete-orphan', lazy='selectin')
+
+    @property
+    def fee_display(self):
+        return f"₦{self.fee_per_person:,} per person" if self.fee_per_person else 'No fee'
+
     @property
     def weekday_name(self):
         if self.weekday is None:
@@ -288,3 +300,63 @@ class Donation(db.Model):
 
     def __repr__(self):
         return f'<Donation {self.reference} {self.status}>'
+
+
+class Registration(db.Model):
+    """A church group registering for a conference or camp.
+
+    One record per church, with the number attending. Payment is optional —
+    a group may pay online now or settle at the venue, so the amount paid is
+    tracked separately from the amount owed.
+    """
+    __tablename__ = 'registrations'
+    id = db.Column(db.Integer, primary_key=True)
+    reference = db.Column(db.String(40), unique=True, nullable=False, index=True)
+    event_id = db.Column(db.Integer, db.ForeignKey('events.id'),
+                         nullable=False, index=True)
+
+    church_name = db.Column(db.String(200), nullable=False)
+    pastor_name = db.Column(db.String(160), nullable=False)
+    phone = db.Column(db.String(60), nullable=False)
+    email = db.Column(db.String(160), default='')
+    city = db.Column(db.String(120), default='')
+    attendees = db.Column(db.Integer, nullable=False, default=1)
+    notes = db.Column(db.Text, default='')
+
+    # fee is snapshotted so later price changes don't rewrite past records
+    fee_per_person = db.Column(db.Integer, default=0)      # naira
+    amount_paid_kobo = db.Column(db.Integer, default=0)
+    payment_ref = db.Column(db.String(120))
+    paid_at = db.Column(db.DateTime)
+    payment_method = db.Column(db.String(30), default='')  # paystack | venue | transfer
+
+    created_at = db.Column(db.DateTime, default=datetime.utcnow, index=True)
+
+    @property
+    def total_naira(self):
+        return (self.fee_per_person or 0) * (self.attendees or 0)
+
+    @property
+    def total_kobo(self):
+        return self.total_naira * 100
+
+    @property
+    def paid_naira(self):
+        return (self.amount_paid_kobo or 0) / 100
+
+    @property
+    def balance_naira(self):
+        return max(self.total_naira - self.paid_naira, 0)
+
+    @property
+    def status(self):
+        if self.total_naira == 0:
+            return 'free'
+        if self.amount_paid_kobo >= self.total_kobo and self.total_kobo > 0:
+            return 'paid'
+        if self.amount_paid_kobo > 0:
+            return 'part-paid'
+        return 'unpaid'
+
+    def __repr__(self):
+        return f'<Registration {self.reference} {self.church_name}>'
