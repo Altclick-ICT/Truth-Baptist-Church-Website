@@ -35,6 +35,16 @@ def create_app(config_class=Config):
     login_manager.init_app(app)
 
     # ---- template globals -------------------------------------------------
+    def asset(path):
+        """static URL with a cache-busting stamp, so CSS/JS changes are picked
+        up straight away despite the long browser cache on /static/."""
+        url = url_for('static', filename=path)
+        try:
+            full = os.path.join(app.static_folder, path)
+            return f"{url}?v={int(os.path.getmtime(full))}"
+        except OSError:
+            return url
+
     @app.context_processor
     def inject_globals():
         return {
@@ -45,6 +55,7 @@ def create_app(config_class=Config):
             'schedule': app.config['SCHEDULE'],
             'map_query': app.config['MAP_QUERY'],
             'naira': naira,
+            'asset': asset,
         }
 
     @app.template_filter('nicedate')
