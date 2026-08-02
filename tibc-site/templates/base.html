@@ -15,8 +15,8 @@
 </head>
 <body>
 
-<nav>
-  <div class="wrap nav-inner">
+<header class="site-header">
+  <div class="nav-wrap">
     <a href="{{ url_for('index') }}" class="logo">
       <img class="logo-img" src="{{ url_for('static', filename='img/tbc-logo.jpg') }}"
            alt="{{ church.full_name }}">
@@ -60,7 +60,7 @@
     <a href="{{ url_for('giving') }}" class="btn btn-orange nav-give">Give</a>
     <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false">☰</button>
   </div>
-</nav>
+</header>
 
 <div class="drawer-scrim" id="scrim"></div>
 <aside class="drawer" id="drawer" aria-hidden="true">

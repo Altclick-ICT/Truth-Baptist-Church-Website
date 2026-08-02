@@ -50,12 +50,18 @@
 
   /* NAV */
   /* ---- GLASS NAV ---- */
-  nav{position:sticky;top:0;z-index:100;
-    background:var(--glass-bg-strong);
-    -webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);
-    border-bottom:1px solid rgba(255,255,255,.5);
-    box-shadow:0 1px 0 rgba(0,0,0,.04),0 8px 30px rgba(0,0,0,.05)}
-  .nav-inner{display:flex;align-items:center;justify-content:space-between;height:var(--nav-h);gap:24px}
+  /* floating pill header - hovers while the page scrolls beneath it */
+  .site-header{position:fixed;top:0;left:0;right:0;z-index:100;
+    padding:14px 16px 0;pointer-events:none}
+  .nav-wrap{max-width:1180px;margin:0 auto;pointer-events:auto;
+    display:flex;align-items:center;justify-content:space-between;gap:22px;
+    background:rgba(255,255,255,.80);
+    -webkit-backdrop-filter:blur(20px) saturate(1.6);
+    backdrop-filter:blur(20px) saturate(1.6);
+    border:1px solid rgba(255,255,255,.6);
+    border-radius:999px;
+    box-shadow:0 8px 30px rgba(10,31,69,.15);
+    padding:10px 10px 10px 24px}
   .logo{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:-.02em;font-size:1rem}
   .logo-mark{width:36px;height:36px;border-radius:11px;background:linear-gradient(145deg,#ff6a24,#e03d00);
     display:grid;place-items:center;color:#fff;font-weight:800;font-size:.95rem;
@@ -730,3 +736,36 @@
 .reg-meta div span{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--grey)}
 .reg-form-grid{display:grid;grid-template-columns:1.35fr .65fr;gap:28px;align-items:start}
 @media(max-width:900px){.reg-form-grid{grid-template-columns:1fr}}
+
+/* =====================================================================
+   FLOATING PILL NAV — layout knock-on effects
+   The header no longer occupies layout space, so page content starts at
+   the very top and flows underneath it.
+   ===================================================================== */
+:root{ --pill-h:86px; }
+
+/* inner pages: clear the floating pill */
+.page-head{padding-top:calc(var(--pill-h) + 44px)}
+
+/* the anchor bar on ministries/events sits just below the pill */
+.jump-bar{top:var(--pill-h)}
+.min-section,#dated,#weekly,#monthly,#annual,#past{
+  scroll-margin-top:calc(var(--pill-h) + 56px)}
+
+/* hero already bottom-aligns its content, so the video simply runs
+   behind the pill - just guarantee enough room on short screens */
+.hero{padding-top:var(--pill-h)}
+
+/* admin screens keep a normal document flow */
+.admin-body .site-header{position:static;padding:0}
+.login-body .site-header{display:none}
+
+@media(max-width:960px){
+  .nav-wrap{padding:9px 9px 9px 18px;gap:14px}
+}
+@media(max-width:720px){
+  :root{ --pill-h:76px; }
+  .site-header{padding:10px 12px 0}
+  .nav-wrap{border-radius:22px;padding:8px 8px 8px 14px}
+  .logo small{display:none}
+}
