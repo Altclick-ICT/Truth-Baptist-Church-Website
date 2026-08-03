@@ -56,6 +56,7 @@ def create_app(config_class=Config):
             'map_query': app.config['MAP_QUERY'],
             'naira': naira,
             'asset': asset,
+            'nav_position': app.config.get('NAV_POSITION', 'top'),
         }
 
     @app.template_filter('nicedate')

@@ -57,6 +57,9 @@ class Config:
         'tagline': 'See what God can do through you.',
     }
 
+    # Where the floating nav sits: 'top' or 'bottom'.
+    NAV_POSITION = os.environ.get('NAV_POSITION', 'bottom')
+
     # Google Maps embed. Refine with the exact street once you have one.
     MAP_QUERY = os.environ.get('MAP_QUERY', 'Nyanya, Abuja, Nigeria')
 

@@ -769,3 +769,78 @@
   .nav-wrap{border-radius:22px;padding:8px 8px 8px 14px}
   .logo small{display:none}
 }
+
+/* =====================================================================
+   NAV AT THE BOTTOM  (set NAV_POSITION = 'bottom' in config.py)
+   The pill docks to the foot of the window; the page starts at the very
+   top so the hero video fills the frame uninterrupted.
+   ===================================================================== */
+body.nav-bottom .site-header{top:auto;bottom:0;padding:0 16px 14px}
+
+/* nothing overhead any more, so reclaim the top spacing */
+body.nav-bottom .hero{padding-top:0;padding-bottom:calc(var(--pill-h) + 10px)}
+body.nav-bottom .page-head{padding-top:64px}
+
+/* the anchor bar becomes the top-sticky element */
+body.nav-bottom .jump-bar{top:0}
+body.nav-bottom .min-section,
+body.nav-bottom #dated, body.nav-bottom #weekly,
+body.nav-bottom #monthly, body.nav-bottom #annual, body.nav-bottom #past{
+  scroll-margin-top:64px}
+
+/* keep the footer clear of the docked pill */
+body.nav-bottom footer{padding-bottom:calc(var(--pill-h) + 26px)}
+
+/* dropdowns open upward */
+body.nav-bottom .drop{top:auto;bottom:calc(100% + 10px);transform:translateY(4px)}
+body.nav-bottom .has-drop:hover .drop,
+body.nav-bottom .has-drop.open .drop{transform:translateY(0)}
+
+/* flash messages sit above the pill rather than behind it */
+body.nav-bottom .flash-wrap{top:auto;bottom:calc(var(--pill-h) + 18px)}
+
+@media(max-width:720px){
+  body.nav-bottom .site-header{padding:0 12px 10px}
+  body.nav-bottom .flash-wrap{bottom:calc(var(--pill-h) + 12px)}
+}
+
+/* =====================================================================
+   MOBILE TAB BAR  (NAV_POSITION = 'bottom')
+   Phone-sized screens get an app-style bar docked to the bottom edge;
+   desktop keeps the floating pill at the top.
+   ===================================================================== */
+.tabbar{display:none}
+
+@media(max-width:720px){
+  body.nav-bottom .site-header{display:none}       /* pill gives way to the bar */
+
+  body.nav-bottom .tabbar{
+    display:flex;position:fixed;left:0;right:0;bottom:0;z-index:120;
+    background:rgba(255,255,255,.92);
+    -webkit-backdrop-filter:blur(20px) saturate(1.6);
+    backdrop-filter:blur(20px) saturate(1.6);
+    border-top:1px solid rgba(0,0,0,.08);
+    padding:6px 4px calc(6px + env(safe-area-inset-bottom));
+    box-shadow:0 -2px 18px rgba(10,31,69,.07)}
+
+  body.nav-bottom .tab{
+    flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;
+    padding:6px 2px;background:none;border:none;cursor:pointer;
+    color:var(--grey);font-family:inherit;text-decoration:none;
+    -webkit-tap-highlight-color:transparent}
+  body.nav-bottom .tab svg{
+    width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.7;
+    stroke-linecap:round;stroke-linejoin:round}
+  body.nav-bottom .tab span{font-size:.64rem;font-weight:600;letter-spacing:.01em}
+  body.nav-bottom .tab.on{color:var(--orange)}
+  body.nav-bottom .tab.on svg{stroke-width:2.1}
+  body.nav-bottom .tab:active{opacity:.55}
+
+  /* keep content clear of the bar */
+  body.nav-bottom footer{padding-bottom:calc(86px + env(safe-area-inset-bottom))}
+  body.nav-bottom .hero{padding-top:0;padding-bottom:34px}
+  body.nav-bottom .page-head{padding-top:54px}
+  body.nav-bottom .jump-bar{top:0}
+  body.nav-bottom .flash-wrap{bottom:calc(84px + env(safe-area-inset-bottom))}
+  body.nav-bottom .drawer{padding-bottom:calc(90px + env(safe-area-inset-bottom))}
+}
