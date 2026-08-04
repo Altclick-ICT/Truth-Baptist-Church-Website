@@ -818,7 +818,10 @@ body.nav-bottom .flash-wrap{top:auto;bottom:calc(var(--pill-h) + 18px)}
   body.nav-bottom .tabbar{
     display:flex;position:fixed;z-index:120;
     left:12px;right:12px;
-    bottom:calc(12px + env(safe-area-inset-bottom));
+    bottom:6px;                                   /* fallback */
+    /* sit close to the browser chrome when it's visible, but lift clear of
+       the home indicator when Safari hides its toolbar on scroll */
+    bottom:max(6px, env(safe-area-inset-bottom));
     background:rgba(255,255,255,.80);
     -webkit-backdrop-filter:blur(20px) saturate(1.6);
     backdrop-filter:blur(20px) saturate(1.6);
@@ -842,10 +845,10 @@ body.nav-bottom .flash-wrap{top:auto;bottom:calc(var(--pill-h) + 18px)}
   body.nav-bottom .tab:active{opacity:.55}
 
   /* keep content clear of the bar */
-  body.nav-bottom footer{padding-bottom:calc(102px + env(safe-area-inset-bottom))}
+  body.nav-bottom footer{padding-bottom:calc(94px + env(safe-area-inset-bottom))}
   body.nav-bottom .hero{padding-top:0;padding-bottom:34px}
   body.nav-bottom .page-head{padding-top:54px}
   body.nav-bottom .jump-bar{top:0}
-  body.nav-bottom .flash-wrap{bottom:calc(100px + env(safe-area-inset-bottom))}
-  body.nav-bottom .drawer{padding-bottom:calc(106px + env(safe-area-inset-bottom))}
+  body.nav-bottom .flash-wrap{bottom:calc(92px + env(safe-area-inset-bottom))}
+  body.nav-bottom .drawer{padding-bottom:calc(98px + env(safe-area-inset-bottom))}
 }
