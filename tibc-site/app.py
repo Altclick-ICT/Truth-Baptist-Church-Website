@@ -57,6 +57,8 @@ def create_app(config_class=Config):
             'naira': naira,
             'asset': asset,
             'nav_position': app.config.get('NAV_POSITION', 'top'),
+            'site_url': app.config['SITE_URL'].rstrip('/'),
+            'canonical_url': app.config['SITE_URL'].rstrip('/') + request.path,
         }
 
     @app.template_filter('nicedate')
@@ -209,6 +211,46 @@ def register_public_routes(app):
             return redirect(url_for('contact'))
 
         return render_template('contact.html')
+
+    # ---- SEO --------------------------------------------------------------
+    @app.route('/robots.txt')
+    def robots_txt():
+        base = app.config['SITE_URL'].rstrip('/')
+        body = ("User-agent: *\n"
+                "Allow: /\n"
+                "Disallow: /admin\n"
+                "Disallow: /register/confirmation\n\n"
+                f"Sitemap: {base}/sitemap.xml\n")
+        from flask import Response
+        return Response(body, mimetype='text/plain')
+
+    @app.route('/sitemap.xml')
+    def sitemap_xml():
+        from flask import Response
+        from xml.sax.saxutils import escape
+        base = app.config['SITE_URL'].rstrip('/')
+        today = date.today().isoformat()
+
+        urls = [(url_for('index'), '1.0', 'weekly'),
+                (url_for('ministries'), '0.9', 'monthly'),
+                (url_for('about'), '0.7', 'monthly'),
+                (url_for('sermons'), '0.9', 'weekly'),
+                (url_for('events'), '0.8', 'weekly'),
+                (url_for('register'), '0.8', 'monthly'),
+                (url_for('giving'), '0.6', 'yearly'),
+                (url_for('contact'), '0.7', 'yearly')]
+        for s_ in Sermon.query.filter_by(published=True).all():
+            urls.append((url_for('sermon_detail', sermon_id=s_.id), '0.6', 'monthly'))
+
+        out = ['<?xml version="1.0" encoding="UTF-8"?>',
+               '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
+        for loc, prio, freq in urls:
+            out.append(f'<url><loc>{escape(base + loc)}</loc>'
+                       f'<lastmod>{today}</lastmod>'
+                       f'<changefreq>{freq}</changefreq>'
+                       f'<priority>{prio}</priority></url>')
+        out.append('</urlset>')
+        return Response('\n'.join(out), mimetype='application/xml')
 
     # ---- REGISTRATION -----------------------------------------------------
     def _open_events():
