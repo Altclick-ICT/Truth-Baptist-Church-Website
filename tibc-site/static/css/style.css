@@ -852,3 +852,7 @@ body.nav-bottom .flash-wrap{top:auto;bottom:calc(var(--pill-h) + 18px)}
   body.nav-bottom .flash-wrap{bottom:calc(92px + env(safe-area-inset-bottom))}
   body.nav-bottom .drawer{padding-bottom:calc(98px + env(safe-area-inset-bottom))}
 }
+
+/* account number: easy to read and copy accurately */
+.acct{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  font-size:1.05rem;letter-spacing:.06em;user-select:all}
